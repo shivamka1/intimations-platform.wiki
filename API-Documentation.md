@@ -321,6 +321,9 @@ curl -X PUT \
 ```
 200 OK
 ```
+
+<br/>
+
 ### Get Leaves
 #### Privilege
 Employee
