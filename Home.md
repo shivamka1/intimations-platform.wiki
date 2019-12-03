@@ -1,1 +1,1 @@
-Intimations Platform Wiki.
+Welcome to the intimations-platform wiki!
