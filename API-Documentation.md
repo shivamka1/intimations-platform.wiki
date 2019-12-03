@@ -1,5 +1,6 @@
 ## API Documentation
 ### Add Employee
+***
 #### Privilege
 Administrator
 #### Request
