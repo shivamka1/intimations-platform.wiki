@@ -75,6 +75,7 @@ curl -X GET \
     }
 }
 ```
+
 <br/>
 
 ### Get Employees
@@ -114,6 +115,9 @@ curl -X GET \
     }
 ]
 ```
+
+<br/>
+
 ### Terminate Employee
 #### Privilege
 Administrator
@@ -158,6 +162,9 @@ curl -X GET \
     }
 ]
 ```
+
+<br/>
+
 ### Delete Employee
 This also deletes all the intimations and requests as a cascading delete effect.
 #### Privilege
@@ -171,6 +178,9 @@ curl -X DELETE \
 ```
 200 OK
 ```
+
+<br/>
+
 ### Create Intimation
 #### Privilege
 Employee
@@ -200,6 +210,9 @@ curl -X POST \
 ```
 200 OK
 ```
+
+<br/>
+
 ### Get Intimations By Month
 This returns both active as well as inactive intimations for a given month for an employee.
 #### Privilege
@@ -227,6 +240,9 @@ curl -X GET \
     }
 ]
 ```
+
+<br/>
+
 ### Get Active Intimations
 This returns all active intimations from all employees.
 #### Privilege
@@ -256,6 +272,9 @@ curl -X GET \
     }
 ]
 ```
+
+<br/>
+
 ### Update Intimation
 Only requests in the future can be modified.
 #### Privilege
@@ -286,6 +305,9 @@ curl -X PUT \
 ```
 200 OK
 ```
+
+<br/>
+
 ### Cancel Intimation
 Requests in the past don't get cancelled.
 #### Privilege
