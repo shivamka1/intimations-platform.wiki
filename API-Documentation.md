@@ -38,6 +38,8 @@ curl -X POST \
 #### Response
 `200 OK`
 
+<br/>
+
 ### Get Employee
 #### Privilege
 Employee
@@ -73,6 +75,8 @@ curl -X GET \
     }
 }
 ```
+<br/>
+
 ### Get Employees
 #### Privilege
 Administrator
