@@ -1,4 +1,4 @@
-# Push Notifications
+# Push Notification
 
 ## Scope
 1. To send push notifications to the devices registered to https://github.com/codingkapoor/intimations.
