@@ -12,8 +12,8 @@ Follow the steps in README.md of https://github.com/codingkapoor/intimations-pla
 
 ### Create database
 ```
-$ mysql -u sneharamnath -p
-mysql> CREATE DATABASE pushnotifications;
+$ mysql -u codingkapoor -p
+mysql> CREATE DATABASE push-notifications;
 ```
 
 ### Create Table
