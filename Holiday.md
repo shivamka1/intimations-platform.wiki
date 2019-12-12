@@ -46,10 +46,14 @@ curl -X GET \
 
 #### Response
 ```
-[{
-    "date": "2019-12-25",
-    "occasion": "Christmas"
-}]
+200 OK
+
+[
+    {
+        "date": "2019-12-25",
+        "occasion": "Christmas"
+    }
+]
 ```
 
 ### Delete Holiday
@@ -57,5 +61,12 @@ curl -X GET \
 All
 
 #### Request
+```
+curl -X DELETE \
+  http://localhost:9000/api/holidays/2019-12-25
+```
 
 #### Response
+```
+200 OK
+```
