@@ -34,12 +34,8 @@ All
 
 #### Request
 ```
-// HTTP
-GET /api/holidays?start={"month":12,"year":2019}&amp; end={"month":12,"year":2019} HTTP/1.1
-
-// CURL
 curl -X GET \
-  'http://localhost:9000/api/holidays?start={%22month%22:12,%22year%22:2019}&end={%22month%22:12,%22year%22:2019}'
+  'http://localhost:9000/api/holidays?start=2019-10-01&end=2019-10-31'
 ```
 
 #### Response
@@ -48,8 +44,12 @@ curl -X GET \
 
 [
     {
-        "date": "2019-12-25",
-        "occasion": "Christmas"
+        "date": "2019-10-02",
+        "occasion": "Gandhi Jayanti"
+    },
+    {
+        "date": "2019-10-27",
+        "occasion": "Deepawali"
     }
 ]
 ```
