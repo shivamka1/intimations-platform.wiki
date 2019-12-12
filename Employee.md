@@ -36,7 +36,9 @@ curl -X POST \
 }'
 ```
 #### Response
-`200 OK`
+```
+200 OK
+```
 
 <br/>
 
