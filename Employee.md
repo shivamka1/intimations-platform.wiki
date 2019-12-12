@@ -323,21 +323,3 @@ curl -X PUT \
 ```
 200 OK
 ```
-
-<br/>
-
-### Get Leaves
-#### Privilege
-Employee
-#### Request
-```
-curl -X GET \
-  http://localhost:9000/api/employees/128/leaves \
-```
-#### Response
-```
-{
-    "earned": 12,
-    "sick": 8
-}
-```
