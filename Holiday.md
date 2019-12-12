@@ -1,11 +1,9 @@
 ## Create Table
 ```
 CREATE TABLE `holiday` (
-  `DATE` int(11) NOT NULL,
-  `MONTH` int(11) NOT NULL,
-  `YEAR` int(11) NOT NULL,
+  `DATE` date NOT NULL,
   `OCCASION` text NOT NULL,
-  PRIMARY KEY (`DATE`,`MONTH`,`YEAR`)
+  PRIMARY KEY (`DATE`)
 );
 ```
 
