@@ -6,13 +6,7 @@ Administrator
 ```
 curl -X POST \
   http://localhost:9000/api/employees \
-  -H 'Accept: */*' \
-  -H 'Accept-Encoding: gzip, deflate' \
-  -H 'Cache-Control: no-cache' \
-  -H 'Connection: keep-alive' \
-  -H 'Content-Length: 427' \
   -H 'Content-Type: application/json' \
-  -H 'cache-control: no-cache' \
   -d '{
     "id": 128,
     "name": "Shivam Kapoor",
@@ -190,13 +184,7 @@ Employee
 ```
 curl -X POST \
   http://localhost:9000/api/employees/128/intimations \
-  -H 'Accept: */*' \
-  -H 'Accept-Encoding: gzip, deflate' \
-  -H 'Cache-Control: no-cache' \
-  -H 'Connection: keep-alive' \
-  -H 'Content-Length: 152' \
   -H 'Content-Type: application/json' \
-  -H 'cache-control: no-cache' \
   -d '{
 	"reason": "Need to attend to some personal work. Will be available across all channels.",
 	"requests": [
@@ -285,13 +273,7 @@ Employee
 ```
 curl -X PUT \
   http://localhost:9000/api/employees/128/intimations \
-  -H 'Accept: */*' \
-  -H 'Accept-Encoding: gzip, deflate' \
-  -H 'Cache-Control: no-cache' \
-  -H 'Connection: keep-alive' \
-  -H 'Content-Length: 154' \
   -H 'Content-Type: application/json' \
-  -H 'cache-control: no-cache' \
   -d '{
 	"reason": "Not feeling well.",
 	"requests": [
