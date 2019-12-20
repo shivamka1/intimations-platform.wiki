@@ -10,12 +10,12 @@ The push notification service listens to the kafka events that are being generat
 
 Follow the steps in README.md of https://github.com/codingkapoor/intimations-platform to create a user in mysql.
 
-## Setup mysql for push-notifications
+## Setup mysql for notifier
 
 ### Create database
 ```
 $ mysql -u codingkapoor -p
-mysql> CREATE DATABASE push-notifications;
+mysql> CREATE DATABASE notifier;
 ```
 
 ### Create Table
@@ -56,7 +56,7 @@ Follow the steps in https://github.com/codingkapoor/intimations-platform/wiki/AP
 ### Verify mysql
 ```
 $ mysql -u sneharamnath -p 
-mysql> use pushnotifications;
+mysql> use notifier;
 mysql> select * from tokens;
 
 +-----+-------+
@@ -124,9 +124,10 @@ curl -X POST \
 ```
 mysql> select * from tokens;
 
-+-----+-------+
-| id  | token |
-+-----+-------+
-| 132 |       |
-+-----+-------+
++-----+-------+---------------------+
+| id  | token | name                |
++-----+-------+---------------------+
+| 128 |       | Shivam Kapoor       |
++-----+-------+---------------------+
+
 ```
