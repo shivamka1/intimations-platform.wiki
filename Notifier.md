@@ -20,10 +20,11 @@ mysql> CREATE DATABASE push-notifications;
 
 ### Create Table
 ```
-mysql> CREATE TABLE tokens (
-    ID int NOT NULL,
-    token varchar(50) NOT NULL,
-    PRIMARY KEY (ID)
+mysql> CREATE TABLE `tokens` (
+  `id` int(11) NOT NULL,
+  `token` varchar(50) NOT NULL,
+  `name` varchar(50) NOT NULL,
+  PRIMARY KEY (`id`)
 );
 ```
 ## Dev
