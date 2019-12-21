@@ -1,12 +1,12 @@
 # Notifier
 
-## Push Notifications
+## Notifications
 
 ## Scope
-1. To send push notifications to the devices registered to https://github.com/codingkapoor/intimations.
+1. To send push notifications to the devices registered to https://github.com/codingkapoor/intimations as well as mail notifications to users mentioned in intimations-platform/notifier/src/config/mailConfig.js.
 
 ## Description
-The push notification service listens to the kafka events that are being generated from https://github.com/codingkapoor/intimations-platform. Based on these events, the push notification services sends push notification to the registered devices.
+The notification service listens to the kafka events that are being generated from https://github.com/codingkapoor/intimations-platform. Based on these events, the notification service sends push notification to the registered devices and mail notification.
 
 Follow the steps in README.md of https://github.com/codingkapoor/intimations-platform to create a user in mysql.
 
@@ -20,11 +20,11 @@ mysql> CREATE DATABASE notifier;
 
 ### Create Table
 ```
-mysql> CREATE TABLE `tokens` (
-  `id` int(11) NOT NULL,
-  `token` varchar(50) NOT NULL,
-  `name` varchar(50) NOT NULL,
-  PRIMARY KEY (`id`)
+mysql> CREATE TABLE tokens (
+    empId int NOT NULL,
+    token varchar(50) NULL,
+    name varchar(255) NOT NULL,
+    PRIMARY KEY (empId)
 );
 ```
 ## Dev
@@ -41,7 +41,7 @@ sbt> runAll
 ```
 
 ### Start push notification service
-1. Navigate to /initimations-platform/push-notifications
+1. Navigate to /initimations-platform/notifier
 
 ```
 $ npm install
@@ -59,11 +59,12 @@ $ mysql -u sneharamnath -p
 mysql> use notifier;
 mysql> select * from tokens;
 
-+-----+-------+
-| id  | token |
-+-----+-------+
-| 132 |       |
-+-----+-------+
++-------+-------+---------------+
+| empId | token | name          |
++-------+-------+---------------+
+|   132 | NULL  | Sneha Ramnath |
++-------+-------+---------------+
+
 ```
 
 ## Register the device token to push notification service
@@ -72,14 +73,9 @@ mysql> select * from tokens;
 curl -X POST \
   http://localhost:3000/token/register/132 \
   -H 'Accept: */*' \
-  -H 'Accept-Encoding: gzip, deflate' \
-  -H 'Cache-Control: no-cache' \
-  -H 'Connection: keep-alive' \
-  -H 'Content-Length: 152' \
   -H 'Content-Type: application/json' \
-  -H 'cache-control: no-cache' \
   -d '{
-	"token": "ExponentPushToken[3b31gGHFrPKEohsGE3XhUM]"
+	"token": "ExponentPushToken[Z7YaajCd3Oyp1LQLnTMmAK]"
 }'
 ```
 ### Response
@@ -90,11 +86,12 @@ curl -X POST \
 ```
 mysql> select * from tokens;
 
-+-----+-------------------------------------------+
-| id  | token                                     |
-+-----+-------------------------------------------+
-| 132 | ExponentPushToken[3b31gGHFrPKEohsGE3XhUM] |
-+-----+-------------------------------------------+
++-------+-------------------------------------------+---------------+
+| empId | token                                     | name          |
++-------+-------------------------------------------+---------------+
+|   132 | ExponentPushToken[Z7YaajCd3Oyp1LQLnTMmAK] | Sneha Ramnath |
++-------+-------------------------------------------+---------------+
+
 ```
 ## IntimationCreatedKafkaEvent, IntimationUpdatedKafkaEvent and IntimationCancelledKafkaEvent
 
@@ -108,12 +105,7 @@ mysql> select * from tokens;
 curl -X POST \
   http://localhost:3000/token/deregister/132 \
   -H 'Accept: */*' \
-  -H 'Accept-Encoding: gzip, deflate' \
-  -H 'Cache-Control: no-cache' \
-  -H 'Connection: keep-alive' \
-  -H 'Content-Length: 152' \
   -H 'Content-Type: application/json' \
-  -H 'cache-control: no-cache' \
   -d ''
 ```
 ### Response
@@ -124,10 +116,13 @@ curl -X POST \
 ```
 mysql> select * from tokens;
 
-+-----+-------+---------------------+
-| id  | token | name                |
-+-----+-------+---------------------+
-| 128 |       | Shivam Kapoor       |
-+-----+-------+---------------------+
++-------+-------+---------------+
+| empId | token | name          |
++-------+-------+---------------+
+|   132 | NULL  | Sneha Ramnath |
++-------+-------+---------------+
+
 
 ```
+
+There is a known issue [#32](https://github.com/codingkapoor/intimations-platform/issues/32). Please refer [the problem](https://stackoverflow.com/a/56509065) and the solution for this [here].(https://stackoverflow.com/a/51918364/1879109)
