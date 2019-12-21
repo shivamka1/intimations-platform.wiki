@@ -125,4 +125,4 @@ mysql> select * from tokens;
 
 ```
 
-There is a known issue [#32](https://github.com/codingkapoor/intimations-platform/issues/32). Please refer [the problem](https://stackoverflow.com/a/56509065) and the solution for this [here](https://stackoverflow.com/a/51918364/1879109)
+There is a known issue [#32](https://github.com/codingkapoor/intimations-platform/issues/32). Please refer [the problem](https://stackoverflow.com/a/56509065) and the solution for this [here](https://stackoverflow.com/a/51918364/1879109).
