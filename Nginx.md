@@ -10,6 +10,7 @@ It is also provisioned to serve static contents such as *list of holidays* and *
   ```
   $ sudo apt update
   $ sudo apt intall nginx
+  $ sudo systemctl status nginx
   ```
 
 ## Configure
@@ -53,5 +54,13 @@ It is also provisioned to serve static contents such as *list of holidays* and *
   $ ls
   holidays.pdf  wfh-policy.pdf  leave-policy.pdf
   ```
+
+## Verify
+- Restart nginx with new configurations
+  ```
+  sudo systemctl restart nginx
+  ```
+
+- See if the resources are accessible at `http://localhost/assets/holidays.pdf`, etc.
 
 **Note:** Please make sure that the files are named as is. 
