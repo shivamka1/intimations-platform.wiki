@@ -55,6 +55,8 @@ It is also provisioned to serve static contents such as *list of holidays* and *
   holidays.pdf  wfh-policy.pdf  leave-policy.pdf
   ```
 
+**Note:** Please make sure that the files are named as is. 
+
 ## Verify
 - Restart nginx with new configurations
   ```
@@ -62,5 +64,3 @@ It is also provisioned to serve static contents such as *list of holidays* and *
   ```
 
 - See if the resources are accessible at `http://localhost/assets/holidays.pdf`, etc.
-
-**Note:** Please make sure that the files are named as is. 
