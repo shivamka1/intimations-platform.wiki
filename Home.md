@@ -143,6 +143,7 @@ $ curl http://localhost:9008/services
 		
 	3. Use the generated JWT to create a new admin using create employee API
 		**Create Employee**
+
 			```
 			curl --location --request POST 'http://localhost:9000/api/employees' \
 			--header 'Content-Type: application/json' \
@@ -175,6 +176,7 @@ $ curl http://localhost:9008/services
 			```
 
 		**Verify Cassandra**
+
 			```
 			$ cqlsh localhost 4000
 			cqlsh> USE intimations;
@@ -190,6 +192,7 @@ $ curl http://localhost:9008/services
 			```
 
 		**Verify Kafka**
+
 			```
 			$ kafka-topics.sh --zookeeper localhost:2181 --list
 			__consumer_offsets
@@ -200,6 +203,7 @@ $ curl http://localhost:9008/services
 			```
 
 		**Verify Mysql**
+
 			```
 			$ mysql -u codingkapoor -p
 			mysql> USE intimations_employee_schema;
