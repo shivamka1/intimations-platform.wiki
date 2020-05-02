@@ -4,6 +4,7 @@
 3. Creates fresh access token on every user request provided the request includes valid refresh token.
 4. Besides exposing APIs to create OTP, access and refresh tokens, passwordless service responds to kafka events from the employee service in order to maintain it's employees list.
 
+<br/>
 
 ## Setup Mysql
 ### Create Database
