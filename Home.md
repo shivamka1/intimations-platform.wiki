@@ -113,11 +113,12 @@ $ curl http://localhost:9008/services
 - The solution is a hack that includes following steps:
 	1. Create temporary entries for an admin employee in the `employees` tables in both `intimations_employee_schema` and `intimations_passwordless_schema`
 		```
-		USE intimations_employee_schema;
-		INSERT INTO `employees` (`ID`, `NAME`, `GENDER`, `DOJ`, `DOR`, `DESIGNATION`, `PFN`, `PHONE`, `EMAIL`, `CITY`, `STATE`, `COUNTRY`, `EARNED_LEAVES`, `CURRENT_YEAR_EARNED_LEAVES`, `SICK_LEAVES`, `EXTRA_LEAVES`, `ROLES`) VALUES (129, 'Admin Kapoor', 'M', '2010-07-19', NULL, 'VP & Operations Director', 'PYKRP00452140000000085', '+91-9987657682', 'admin.kapoor@gmail.com', 'Bangalore', 'Karnataka', 'India', 21, 12, 0, 0, 'Admin');
+		$ mysql -u codingkapoor -p
+		mysql> USE intimations_employee_schema;
+		mysql> INSERT INTO `employees` (`ID`, `NAME`, `GENDER`, `DOJ`, `DOR`, `DESIGNATION`, `PFN`, `PHONE`, `EMAIL`, `CITY`, `STATE`, `COUNTRY`, `EARNED_LEAVES`, `CURRENT_YEAR_EARNED_LEAVES`, `SICK_LEAVES`, `EXTRA_LEAVES`, `ROLES`) VALUES (129, 'Admin Kapoor', 'M', '2010-07-19', NULL, 'VP & Operations Director', 'PYKRP00452140000000085', '+91-9987657682', 'admin.kapoor@gmail.com', 'Bangalore', 'Karnataka', 'India', 21, 12, 0, 0, 'Admin');
 
-		USE intimations_passwordless_schema;
-		INSERT INTO `employees` (`ID`, `NAME`, `EMAIL`, `ROLES`) VALUES (129, 'Admin Kapoor', 'admin.kapoor@gmail.com', 'Admin');
+		mysql> USE intimations_passwordless_schema;
+		mysql> INSERT INTO `employees` (`ID`, `NAME`, `EMAIL`, `ROLES`) VALUES (129, 'Admin Kapoor', 'admin.kapoor@gmail.com', 'Admin');
 		```
 
 	2. Create a temporary access token to this newly added admin employee using json web keys (jwk) at https://jwt.io/ or using some command line tool with the following info
@@ -141,79 +142,88 @@ $ curl http://localhost:9008/services
 		```
 		
 	3. Use the generated JWT to create a new admin using create employee API
-### Create Employee
-```
-curl -X POST \
-  http://localhost:9000/api/employees \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "id": 128,
-    "name": "Shivam Kapoor",
-    "gender": "M",
-    "doj": "2017-01-16",
-    "designation": "Sr. Big Data Developer",
-    "pfn": "PYKRP00452140000000084",
-    "contactInfo": {
-    	"phone": "+91-9663006554",
-    	"email": "mail@shivamkapoor.com"
-    },
-    "location": {
-    	"city": "Bangalore",
-    	"state": "Karnataka",
-    	"country": "India"
-    },
-    "leaves": {
-    	"earned": 11,
-    	"sick": 2
-    }
-}'
-```
-	4. Verify if the employee is created in the platform
-	5. Delete the temporary admin employee created in step 2
+		**Create Employee**
+			```
+			curl --location --request POST 'http://localhost:9000/api/employees' \
+			--header 'Content-Type: application/json' \
+			--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjkiLCJyb2xlcyI6WyJBZG1pbiJdLCJ0eXBlIjoiQWNjZXNzIiwiZXhwIjoxNTk2MDY5NTE1LCJpYXQiOjE1ODIzMDk1MTUsImp0aSI6IjBiM2U2ZDZkLTFhMjEtNDg2Yy1hY2EwLThiNGMyM2Q1OGZhZCJ9.Yr9MUXvDvVIYcM3FBlOuYPNOw7geq8AEkQDLamaA2fuoO-5OngQquVWXVgniofsHuoAvEZtQ7IZOhawQyeFayYui_THvMlWN0c8JniPl4EEKtCUmCM2t-h7Qai7Gee2ttjDn44Uyk5Ror1C_GmeCwmgi2MyRUuynlsML6Yelfr3_K2lEHbV_G1ErcUw5CALEIE5PHej8WqRNz0077pXw6NPu9E_8f4_0Rfhdg0245iYas7BmPs1MCcI6jxCe_9Wq2_BZ2uHmSM1JiucqsbxHXxhSewTEpCqZFIQDoKIE6ICLjirbYAYhN-pL47dhiE0HsLtA-fP0GN6_cbIqsuw_A3keuSydOiweiFZ7zo-t4O5KlkdQhsGF4HkPZ1f1YmHtTOjsr0l3I-uL0I_lH7PtZQ--9RNX6BX93SA5LLhztbFKPe0_DS2gYq_RmMGITIxDLPnI3GTVghMpYwzYELGCKiG3MI3riEJkDG1okRm-vFT4JT3NsApK_RAQr0-Iz4Gf_xqFlMgzjGotapuinxYM2sXacIxRsN2e1s9Bm-C4HNA5GG65dhz6Bk2sfSevlWE3A_dvVTCoJfFxkLTVBqWMZC-g3CZ_oEZ1X-o4VXzqd8oC3ZRi8YHQ1_vIbpgYoOw0-wxWCQ64uy25yFpdHQoXzVHR135wVaoMrwJZHiysBRs' \
+			--header 'Content-Type: text/plain' \
+			--data-raw '{
+				"id": 128,
+				"name": "Shivam Kapoor",
+				"gender": "M",
+				"doj": "2017-11-16",
+				"designation": "Sr. Big Data Developer",
+				"pfn": "PYKRP00452140000000087",
+				"contactInfo": {
+					"phone": "+91-9663006554",
+					"email": "mail@shivamkapoor.com"
+				},
+				"location": {
+					"city": "Bangalore",
+					"state": "Karnataka",
+					"country": "India"
+				},
+				"leaves": {
+					"earned": 9.5,
+					"currentYearEarned": 6.5,
+					"sick": 0.5,
+					"extra": 0
+				},
+				"roles": ["Employee","Admin"]
+			}'
+			```
+
+		**Verify Cassandra**
+			```
+			$ cqlsh localhost 4000
+			cqlsh> USE intimations;
+			cqlsh:intimations> select * from messages ;
+
+			 persistence_id                                 | partition_nr | sequence_nr | timestamp                            | timebucket | used | event                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | event_manifest | message | meta | meta_ser_id | meta_ser_manifest | ser_id  | ser_manifest                                                          | tag1                                                                  | tag2 | tag3 | writer_uuid
+			------------------------------------------------+--------------+-------------+--------------------------------------+------------+------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------+---------+------+-------------+-------------------+---------+-----------------------------------------------------------------------+-----------------------------------------------------------------------+------+------+--------------------------------------
+							  EmployeePersistenceEntity|128 |            0 |           1 | d3bbfec0-8c65-11ea-8ac5-e9648a2405e2 |   20200502 | True | 0x7b226964223a3132382c226e616d65223a2253686976616d204b61706f6f72222c2267656e646572223a224d222c22646f6a223a22323031372d31312d3136222c2264657369676e6174696f6e223a2253722e20426967204461746120446576656c6f706572222c2270666e223a2250594b52503030343532313430303030303030303837222c22636f6e74616374496e666f223a7b2270686f6e65223a222b39312d39363633303036353534222c22656d61696c223a226d61696c4073686976616d6b61706f6f722e636f6d227d2c226c6f636174696f6e223a7b2263697479223a2242616e67616c6f7265222c227374617465223a224b61726e6174616b61222c22636f756e747279223a22496e646961227d2c226c6561766573223a7b226561726e6564223a392e352c2263757272656e74596561724561726e6564223a362e352c227369636b223a302e352c226578747261223a307d2c22726f6c6573223a5b22456d706c6f796565222c2241646d696e225d7d |                |    null | null |        null |              null | 1000004 | com.codingkapoor.employee.impl.persistence.write.models.EmployeeAdded | com.codingkapoor.employee.impl.persistence.write.models.EmployeeEvent | null | null | 7978b6cf-f8e7-46e9-8995-2ea233a249bc
+				/sharding/kafkaProducer-employeeCoordinator |            0 |           1 | 0e693010-8c48-11ea-8ac5-e9648a2405e2 |   20200502 | True |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 0x0a66616b6b612e7463703a2f2f656d706c6f7965652d696d706c2d6170706c69636174696f6e403132372e302e302e313a33333637352f73797374656d2f7368617264696e672f6b61666b6150726f64756365722d656d706c6f7965652331373134373039313233 |                |    null | null |        null |              null |      13 |                                                                    AB |                                                                  null | null | null | 428acb52-5820-49c5-b043-f4abcc80c5ce
+				/sharding/kafkaProducer-employeeCoordinator |            0 |           2 | 0e6fe6d0-8c48-11ea-8ac5-e9648a2405e2 |   20200502 | True |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           0x0a0973696e676c65746f6e1266616b6b612e7463703a2f2f656d706c6f7965652d696d706c2d6170706c69636174696f6e403132372e302e302e313a33333637352f73797374656d2f7368617264696e672f6b61666b6150726f64756365722d656d706c6f7965652331373134373039313233 |                |    null | null |        null |              null |      13 |                                                                    AF |                                                                  null | null | null | 428acb52-5820-49c5-b043-f4abcc80c5ce
+				/sharding/kafkaProducer-employeeCoordinator |            0 |           3 | ee47b700-8c49-11ea-8ac5-e9648a2405e2 |   20200502 | True |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           0x0a0973696e676c65746f6e |                |    null | null |        null |              null |      13 |                                                                    AG |                                                                  null | null | null | 428acb52-5820-49c5-b043-f4abcc80c5ce
+				/sharding/kafkaProducer-employeeCoordinator |            0 |           4 | ee493da0-8c49-11ea-8ac5-e9648a2405e2 |   20200502 | True 
+			```
+
+		**Verify Kafka**
+			```
+			$ kafka-topics.sh --zookeeper localhost:2181 --list
+			__consumer_offsets
+			employee
+
+			$ kafka-console-consumer.sh --topic employee --bootstrap-server localhost:9092 --from-beginning
+			{"leaves":{"earned":9.5,"currentYearEarned":6.5,"sick":0.5,"extra":0},"contactInfo":{"phone":"+91-9663006554","email":"mail@shivamkapoor.com"},"gender":"M","roles":["Employee","Admin"],"name":"Shivam Kapoor","pfn":"PYKRP00452140000000087","location":{"city":"Bangalore","state":"Karnataka","country":"India"},"designation":"Sr. Big Data Developer","id":128,"type":"EmployeeAddedKafkaEvent","doj":"2017-11-16"}
+			```
+
+		**Verify Mysql**
+			```
+			$ mysql -u codingkapoor -p
+			mysql> USE intimations_employee_schema;
+			mysql> SELECT * FROM employee;
+
+			+-----+---------------+------------------------+----------------+
+			| ID  | NAME          | EMAIL                  | ROLES          |
+			+-----+---------------+------------------------+----------------+
+			| 128 | Shivam Kapoor | mail@shivamkapoor.com  | Employee,Admin |
+			| 129 | Admin Kapoor  | admin.kapoor@gmail.com | Admin          |
+			+-----+---------------+------------------------+----------------+
+			2 rows in set (0.00 sec)
+			```
+
+	4. Delete the temporary admin employee created at step 2
+		```
+		$ mysql -u codingkapoor -p
+		mysql> USE intimations_employee_schema;
+		mysql> DELETE FROM employees WHERE ID = 129;
+		Query OK, 1 row affected (0.02 sec)
+
+		mysql> USE intimations_passwordless_schema;
+		mysql> DELETE FROM employees WHERE ID = 129;
+		Query OK, 1 row affected (0.02 sec)
+		```
 
 
-<br/>
-
-
-
-### Verify Kafka
-```
-$ /opt/kafka_2.12-1.0.0/bin/kafka-topics.sh --zookeeper localhost:2181 --list
-__consumer_offsets
-employee
-
-$ /opt/kafka_2.12-1.0.0/bin/kafka-console-consumer.sh --topic employee --bootstrap-server localhost:9092 --from-beginning
-{"leaves":{"earned":11,"sick":2},"contactInfo":{"phone":"+91-9663006554","email":"mail@shivamkapoor.com"},"gender":"M","name":"Shivam Kapoor","pfn":"PYKRP00452140000000084","location":{"city":"Bangalore","state":"Karnataka","country":"India"},"designation":"Sr. Big Data Developer","id":128,"type":"EmployeeAddedKafkaEvent","isActive":true,"doj":"2017-11-16"}
-```
-
-### Verify Cassandra
-```
-$ /opt/apache-cassandra-3.11.4/bin/cqlsh localhost 4000
-cqlsh> USE intimations;
-cqlsh:intimations> select * from messages ;
-
- persistence_id                                 | partition_nr | sequence_nr | timestamp                            | timebucket | used | event                                                                                                                                                                                                                                                                                                                                      | event_manifest | message | meta | meta_ser_id | meta_ser_manifest | ser_id  | ser_manifest                                              | tag1                                                      | tag2 | tag3 | writer_uuid
-------------------------------------------------+--------------+-------------+--------------------------------------+------------+------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------+---------+------+-------------+-------------------+---------+-----------------------------------------------------------+-----------------------------------------------------------+------+------+--------------------------------------
-                  EmployeePersistenceEntity|128 |            0 |           1 | 9757cab0-cb0c-11e9-91c9-d1a5d92dc8d6 |   20190830 | True |                                                                                                                                                                                 0x7b226964223a22313238222c226e616d65223a2253686976616d222c2267656e646572223a224d222c22646f6a223a22323031372d30312d3136222c2270666e223a2250464b4e313130227d |                |    null | null |        null |              null | 1000004 | com.codingkapoor.employee.impl.persistence.write.EmployeeAdded | com.codingkapoor.employee.impl.persistence.write.EmployeeEvent | null | null | 5ecbca45-9b79-46c5-a858-5c97d9ed1da2
-    /sharding/kafkaProducer-employeeCoordinator |            0 |           1 | 947e2530-cb09-11e9-91c9-d1a5d92dc8d6 |   20190830 | True |                                                                                                                           0x0a65616b6b612e7463703a2f2f656d706c6f7965652d696d706c2d6170706c69636174696f6e403132372e302e302e313a33383833352f73797374656d2f7368617264696e672f6b61666b6150726f64756365722d656d706c6f79656523333832323635343635 |                |    null | null |        null |              null |      13 |                                                        AB |                                                      null | null | null | c39f782f-5a96-4628-9568-060d01ad6a93
-    /sharding/kafkaProducer-employeeCoordinator |            0 |           2 | 94850300-cb09-11e9-91c9-d1a5d92dc8d6 |   20190830 | True |                                                                                                     0x0a0973696e676c65746f6e1265616b6b612e7463703a2f2f656d706c6f7965652d696d706c2d6170706c69636174696f6e403132372e302e302e313a33383833352f73797374656d2f7368617264696e672f6b61666b6150726f64756365722d656d706c6f79656523333832323635343635 |                |    null | null |        null |              null |      13 |                                                        AF |                                                      null | null | null | c39f782f-5a96-4628-9568-060d01ad6a93
-    /sharding/EmployeeEventProcessorCoordinator |            0 |           1 | 947e2531-cb09-11e9-91c9-d1a5d92dc8d6 |   20190830 | True |                                                                                                                       0x0a67616b6b612e7463703a2f2f656d706c6f7965652d696d706c2d6170706c69636174696f6e403132372e302e302e313a33383833352f73797374656d2f7368617264696e672f456d706c6f7965654576656e7450726f636573736f72232d31323535303739333037 |                |    null | null |        null |              null |      13 |                                                        AB |                                                      null | null | null | b12e8f2c-485d-4c51-a7b3-7da9d66f3949
-    /sharding/EmployeeEventProcessorCoordinator |            0 |           2 | 94848dd0-cb09-11e9-91c9-d1a5d92dc8d6 |   20190830 | True | 0x0a39636f6d2e636f64696e676b61706f6f722e656d706c6f7965652e70657273697374656e63652e77726974652e456d706c6f7965654576656e741267616b6b612e7463703a2f2f656d706c6f7965652d696d706c2d6170706c69636174696f6e403132372e302e302e313a33383833352f73797374656d2f7368617264696e672f456d706c6f7965654576656e7450726f636573736f72232d31323535303739333037 |                |    null | null |        null |              null |      13 |                                                        AF |                                                      null | null | null | b12e8f2c-485d-4c51-a7b3-7da9d66f3949
- /sharding/EmployeePersistenceEntityCoordinator |            0 |           1 | 947e2532-cb09-11e9-91c9-d1a5d92dc8d6 |   20190830 | True |                                                                                                                     0x0a68616b6b612e7463703a2f2f656d706c6f7965652d696d706c2d6170706c69636174696f6e403132372e302e302e313a33383833352f73797374656d2f7368617264696e672f456d706c6f79656550657273697374656e6365456e74697479232d3231303737303339 |                |    null | null |        null |              null |      13 |                                                        AB |                                                      null | null | null | d4fbac44-e315-4f76-8fe3-7184f874cb87
- /sharding/EmployeePersistenceEntityCoordinator |            0 |           2 | 975050a0-cb0c-11e9-91c9-d1a5d92dc8d6 |   20190830 | True |                                                                                                             0x0a0239351268616b6b612e7463703a2f2f656d706c6f7965652d696d706c2d6170706c69636174696f6e403132372e302e302e313a33383833352f73797374656d2f7368617264696e672f456d706c6f79656550657273697374656e6365456e74697479232d3231303737303339 |                |    null | null |        null |              null |      13 |                                                        AF |                                                      null | null | null | d4fbac44-e315-4f76-8fe3-7184f874cb87
-
-```
-
-### Verify Mysql
-```
-$ mysql -u codingkapoor -p
-mysql> USE intimations;
-mysql> SELECT * FROM employee;
-+-----+---------------+--------+------------+--------------------+------------------------+-----------+----------------+-------------------------+-----------+-----------+---------+---------------+-------------+
-| ID  | NAME          | GENDER | DOJ        | DESIGNATION        | PFN                    | IS_ACTIVE | PHONE          | EMAIL                   | CITY      | STATE     | COUNTRY | EARNED_LEAVES | SICK_LEAVES |
-+-----+---------------+--------+------------+--------------------+------------------------+-----------+----------------+-------------------------+-----------+-----------+---------+---------------+-------------+
-| 128 | Shivam Kapoor | M      | 2017-11-16 | Sr. Big Data Developer | PYKRP00452140000000084 |         1 | +91-9663006554 | mail@shivamkapoor.com | Bangalore | Karnataka | India   |            11 |           2 |
-+-----+---------------+--------+------------+--------------------+------------------------+-----------+----------------+-------------------------+-----------+-----------+---------+---------------+-------------+
-
-1 row in set (0.00 sec)
-```
