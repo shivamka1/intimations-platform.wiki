@@ -10,7 +10,7 @@ The notification service listens to the kafka events that are being generated fr
 
 Follow the steps in README.md of https://github.com/codingkapoor/intimations-platform to create a user in mysql.
 
-## Setup mysql for notifier
+## Setup Mysql
 
 ### Create database
 ```
