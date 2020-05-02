@@ -102,6 +102,51 @@ $ curl http://localhost:9008/services
 ]
 ```
 
+<br/>
+
+## Creating First Admin Employee
+
+### Problem Statement
+- All the platform APIs are authenticated and authorized. Moreover, adding any employee in the platform would require an already existing employee with an admin role. This brings us to the chicken-egg problem.
+
+### Solution
+- The solution is a hack that includes following steps:
+	1. Create temporary entries for an admin employee in the `employees` tables in both `intimations_employee_schema` and `intimations_passwordless_schema`
+		```
+		USE intimations_employee_schema;
+		INSERT INTO `employees` (`ID`, `NAME`, `GENDER`, `DOJ`, `DOR`, `DESIGNATION`, `PFN`, `PHONE`, `EMAIL`, `CITY`, `STATE`, `COUNTRY`, `EARNED_LEAVES`, `CURRENT_YEAR_EARNED_LEAVES`, `SICK_LEAVES`, `EXTRA_LEAVES`, `ROLES`) VALUES (129, 'Admin Kapoor', 'M', '2010-07-19', NULL, 'VP & Operations Director', 'PYKRP00452140000000085', '+91-9987657682', 'admin.kapoor@gmail.com', 'Bangalore', 'Karnataka', 'India', 21, 12, 0, 0, 'Admin');
+
+		USE intimations_passwordless_schema;
+		INSERT INTO `employees` (`ID`, `NAME`, `EMAIL`, `ROLES`) VALUES (129, 'Admin Kapoor', 'admin.kapoor@gmail.com', 'Admin');
+		```
+
+	2. Create a temporary access token to this newly added admin employee using json web keys (jwk) at https://jwt.io/ or using some command line tool with the following info
+		```
+		// Header
+		{
+		  "alg": "RS256"
+		}
+
+		// Payload
+		{
+		  "sub": "129",
+		  "roles": [
+			"Admin"
+		  ],
+		  "type": "Access",
+		  "exp": 1596069515,
+		  "iat": 1582309515,
+		  "jti": "0b3e6d6d-1a21-486c-aca0-8b4c23d58fad"
+		}
+		```
+		
+	3. Use the generated JWT to create a new admin using create employee API
+	4. Verify if the employee is created in the platform
+	5. Delete the temporary admin employee created in step 2
+
+
+<br/>
+
 ### Create Employee
 ```
 curl -X POST \
