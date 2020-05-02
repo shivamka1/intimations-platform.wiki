@@ -11,53 +11,8 @@ mysql> CREATE USER 'codingkapoor'@'localhost' IDENTIFIED BY 'codingkapoor';
 mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 ```
 
-### Create Database
-```
-$mysql -u codingkapoor -p
-mysql > CREATE DATABASE intimations;
-```
-
-### Create Tables
-```
-CREATE TABLE `employee` (
-  `ID` bigint(20) NOT NULL,
-  `NAME` text NOT NULL,
-  `GENDER` text NOT NULL,
-  `DOJ` date NOT NULL,
-  `DESIGNATION` text NOT NULL,
-  `PFN` varchar(64) NOT NULL,
-  `IS_ACTIVE` tinyint(1) NOT NULL,
-  `PHONE` text NOT NULL,
-  `EMAIL` text NOT NULL,
-  `CITY` text NOT NULL,
-  `STATE` text NOT NULL,
-  `COUNTRY` text NOT NULL,
-  `EARNED_LEAVES` int(11) NOT NULL,
-  `SICK_LEAVES` int(11) NOT NULL,
-  PRIMARY KEY (`ID`),
-  UNIQUE KEY `PFN` (`PFN`)
-) 
-
-CREATE TABLE `intimation` (
-  `EMP_ID` bigint(20) NOT NULL,
-  `REASON` text NOT NULL,
-  `LATEST_REQUEST_DATE` date NOT NULL,
-  `LAST_MODIFIED` text NOT NULL,
-  `ID` bigint(20) NOT NULL AUTO_INCREMENT,
-  PRIMARY KEY (`ID`)
-)
-
-CREATE TABLE `request` (
-  `DATE` date NOT NULL,
-  `FIRST_HALF` text NOT NULL,
-  `SECOND_HALF` text NOT NULL,
-  `INTIMATION_ID` bigint(20) NOT NULL,
-  `ID` bigint(20) NOT NULL AUTO_INCREMENT,
-  PRIMARY KEY (`ID`)
-  KEY `INTIMATION_FK` (`INTIMATION_ID`),
-  CONSTRAINT `INTIMATION_FK` FOREIGN KEY (`INTIMATION_ID`) REFERENCES `intimation` (`ID`) ON DELETE CASCADE ON UPDATE NO ACTION
-)
-```
+### Create database and tables for each service
+[Employee](https://github.com/codingkapoor/intimations-platform/wiki/Employee#setup-mysql), [Holiday](https://github.com/codingkapoor/intimations-platform/wiki/Holiday#setup-mysql), [Notifier](https://github.com/codingkapoor/intimations-platform/wiki/Notifier#setup-mysql) and [Passwordless](https://github.com/codingkapoor/intimations-platform/wiki/Passwordless#setup-mysql)
 
 ## Dev
 ### Clone Repo
