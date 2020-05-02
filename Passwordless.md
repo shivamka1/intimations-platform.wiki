@@ -10,7 +10,7 @@
 <br/>
 
 ## Configurations
-#### Database
+### Database
 ```
 db.default {
   driver = "com.mysql.cj.jdbc.Driver"
