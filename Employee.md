@@ -50,6 +50,8 @@ CREATE TABLE `requests` (
 );
 ```
 
+<br/>
+
 ## Rest APIs
 ### Add Employee
 #### Privilege
