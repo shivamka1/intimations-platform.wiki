@@ -73,48 +73,67 @@ sbt> runAll
 
 $ curl http://localhost:9008/services
 [
-    {
-        "name": "employee",
-        "portName": "http",
-        "url": "http://127.0.0.1:53823"
-    },
-    {
-        "name": "holiday",
-        "portName": null,
-        "url": "http://127.0.0.1:53358"
-    },
-    {
-        "name": "holiday",
-        "portName": "http",
-        "url": "http://127.0.0.1:53358"
-    },
-    {
-        "name": "cas_native",
-        "portName": null,
-        "url": "tcp://127.0.0.1:4000/cas_native"
-    },
-    {
-        "name": "audit",
-        "portName": null,
-        "url": "http://127.0.0.1:51496"
-    },
-    {
-        "name": "audit",
-        "portName": "http",
-        "url": "http://127.0.0.1:51496"
-    },
-    {
-        "name": "employee",
-        "portName": null,
-        "url": "http://127.0.0.1:53823"
-    },
-    {
-        "name": "kafka_native",
-        "portName": null,
-        "url": "tcp://localhost:9092/kafka_native"
-    }
+   {
+      "name":"notifier",
+      "url":"http://127.0.0.1:49785",
+      "portName":null
+   },
+   {
+      "name":"passwordless",
+      "url":"http://127.0.0.1:60926",
+      "portName":null
+   },
+   {
+      "name":"employee",
+      "url":"http://127.0.0.1:53823",
+      "portName":"http"
+   },
+   {
+      "name":"holiday",
+      "url":"http://127.0.0.1:53358",
+      "portName":null
+   },
+   {
+      "name":"holiday",
+      "url":"http://127.0.0.1:53358",
+      "portName":"http"
+   },
+   {
+      "name":"cas_native",
+      "url":"tcp://127.0.0.1:4000/cas_native",
+      "portName":null
+   },
+   {
+      "name":"audit",
+      "url":"http://127.0.0.1:51496",
+      "portName":null
+   },
+   {
+      "name":"audit",
+      "url":"http://127.0.0.1:51496",
+      "portName":"http"
+   },
+   {
+      "name":"notifier",
+      "url":"http://127.0.0.1:49785",
+      "portName":"http"
+   },
+   {
+      "name":"employee",
+      "url":"http://127.0.0.1:53823",
+      "portName":null
+   },
+   {
+      "name":"passwordless",
+      "url":"http://127.0.0.1:60926",
+      "portName":"http"
+   },
+   {
+      "name":"kafka_native",
+      "url":"tcp://localhost:9092/kafka_native",
+      "portName":null
+   }
 ]
-
 ```
 
 ### Create Employee
