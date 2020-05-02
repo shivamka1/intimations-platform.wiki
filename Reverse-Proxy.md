@@ -1,9 +1,5 @@
 # Reverse Proxy
-
-#### Nginx
-- Nginx is being used as a reverse proxy for all the platform services.
-
-#### Serves Static Content
+- Nginx is being used as a reverse proxy server for all the platform services.
 - It is also provisioned to serve static contents such as *list of holidays* and *wfh/leave policies*.
 
 ## Install
