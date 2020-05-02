@@ -1,9 +1,10 @@
-## Create Database
+## Setup Mysql
+### Create Database
 ```
 CREATE DATABASE intimations_passwordless_schema
 ```
 
-## Create Tables
+### Create Tables
 ```
 CREATE TABLE `employees` (
   `ID` bigint NOT NULL,
