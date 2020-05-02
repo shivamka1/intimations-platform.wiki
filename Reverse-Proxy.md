@@ -1,6 +1,6 @@
-# Nginx
+# Reverse Proxy
 
-#### Reverse Proxy
+#### Nginx
 - Nginx is being used as a reverse proxy for all the platform services.
 
 #### Serves Static Content
