@@ -11,7 +11,7 @@ mysql> CREATE USER 'codingkapoor'@'localhost' IDENTIFIED BY 'codingkapoor';
 mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 ```
 
-### Create database and tables for each service
+### Create Database and Tables For Each Service
 [Employee](https://github.com/codingkapoor/intimations-platform/wiki/Employee#setup-mysql), [Holiday](https://github.com/codingkapoor/intimations-platform/wiki/Holiday#setup-mysql), [Notifier](https://github.com/codingkapoor/intimations-platform/wiki/Notifier#setup-mysql) and [Passwordless](https://github.com/codingkapoor/intimations-platform/wiki/Passwordless#setup-mysql)
 
 ## Dev
