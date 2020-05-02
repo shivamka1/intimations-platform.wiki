@@ -3,9 +3,9 @@
 2. Creates a fresh access and refresh token pair on every user request provided the request includes an OTP that has not already expired.
 3. Creates fresh access token on every user request provided the request includes valid refresh token.
 4. Besides exposing APIs to create OTP, access and refresh tokens, passwordless service also responds to kafka events from the employee service in order to maintain it's list of employees.
-    - *EmployeeAddedKafkaEvent* - Adds an employee to it's employee list
-    - *EmployeeUpdatedKafkaEvent* - Updates email and roles information of an employee
-    - *EmployeeReleasedKafkaEvent*/*EmployeeDeletedKafkaEvent* - Delete employee from it's employee list and also deletes any OTP or refresh token pertaining to that employee
+    - ***EmployeeAddedKafkaEvent*** - Adds an employee to it's employee list
+    - ***EmployeeUpdatedKafkaEvent*** - Updates email and roles information of an employee
+    - ***EmployeeReleasedKafkaEvent***/***EmployeeDeletedKafkaEvent*** - Delete employee from it's employee list and also deletes any OTP or refresh token pertaining to that employee
 
 <br/>
 
