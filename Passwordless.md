@@ -1,3 +1,8 @@
+## Scope
+1. Creates fresh one time password (OTP) on every user request provided the user is registered as an employee.
+2. Creates a fresh access and refresh token pair on every user request provided the request includes an OTP that has not already expired.
+3. Creates fresh access token on every user request provided the request includes valid refresh token.
+
 ## Setup Mysql
 ### Create Database
 ```
