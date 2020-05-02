@@ -1,9 +1,10 @@
-## Create Database
+## Setup Mysql
+### Create Database
 ```
 CREATE DATABASE intimations_holiday_schema;
 ```
 
-## Create Table
+### Create Table
 ```
 CREATE TABLE `holiday` (
   `DATE` date NOT NULL,
@@ -12,7 +13,9 @@ CREATE TABLE `holiday` (
 );
 ```
 
-## APIs
+<br/>
+
+## Rest APIs
 ### Add Holiday
 #### Privilege
 All
