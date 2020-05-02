@@ -1,3 +1,8 @@
+## Create Database
+```
+CREATE DATABASE intimations_holiday_schema;
+```
+
 ## Create Table
 ```
 CREATE TABLE `holiday` (
