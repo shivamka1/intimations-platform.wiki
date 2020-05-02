@@ -1,9 +1,10 @@
-## Create Database
+## Setup Mysql
+### Create Database
 ```
 CREATE DATABASE intimations_employee_schema;
 ```
 
-## Create Tables
+### Create Tables
 ```
 CREATE TABLE `employees` (
   `ID` bigint NOT NULL,
@@ -49,7 +50,7 @@ CREATE TABLE `requests` (
 );
 ```
 
-## APIs
+## Rest APIs
 ### Add Employee
 #### Privilege
 Administrator
