@@ -5,6 +5,8 @@
 4. Allows and maintains one privileged (maternity, paternity & sabbatical) or non-privileged intimation at a given time for all employee and balances earned and sick leave accordingly.
 5. Takes care of earned leaves carry forward every year end as per company policy.
 
+<br/>
+
 ## Setup Mysql
 ### Create User
 ```
@@ -15,6 +17,8 @@ mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 
 ### Create Databases and Tables
 [Employee](https://github.com/codingkapoor/intimations-platform/wiki/Employee#setup-mysql), [Holiday](https://github.com/codingkapoor/intimations-platform/wiki/Holiday#setup-mysql), [Notifier](https://github.com/codingkapoor/intimations-platform/wiki/Notifier#setup-mysql) and [Passwordless](https://github.com/codingkapoor/intimations-platform/wiki/Passwordless#setup-mysql)
+
+<br/>
 
 ## Dev
 ### Clone Repo
