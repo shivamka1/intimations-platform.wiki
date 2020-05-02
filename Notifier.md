@@ -14,17 +14,16 @@ Follow the steps in README.md of https://github.com/codingkapoor/intimations-pla
 
 ### Create database
 ```
-$ mysql -u codingkapoor -p
-mysql> CREATE DATABASE notifier;
+CREATE DATABASE intimations_notifier_schema;
 ```
 
 ### Create Table
 ```
-mysql> CREATE TABLE tokens (
-    empId int NOT NULL,
-    token varchar(50) NULL,
-    name varchar(255) NOT NULL,
-    PRIMARY KEY (empId)
+CREATE TABLE `employees` (
+  `EMP_ID` bigint NOT NULL,
+  `EMP_NAME` text NOT NULL,
+  `EXPO_TOKEN` text,
+  PRIMARY KEY (`EMP_ID`)
 );
 ```
 ## Dev
