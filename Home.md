@@ -1,7 +1,9 @@
-
 ## Scope
-1. Maintains list of all the employees.
-2. Maintains records of earned & sick leaves of all the employees. This includes automatically updating earned and sick leaves every month per employee and deducting the same when employee applies for leaves. On the event of cancellation of leaves, they are credited back.
+1. Maintains the list of all the employees and their details.
+2. Maintains earned & sick leaves balance of all employees. 
+3. Automatically credits earned and sick leaves every month for each employee.
+4. Allows and maintains one privileged (maternity, paternity & sabbatical) or non-privileged intimation at a given time for all employee and balances earned and sick leave accordingly.
+5. Takes care of earned leaves carry forward every year end as per company policy.
 
 ## Setup Mysql
 ### Create User
@@ -11,7 +13,7 @@ mysql> CREATE USER 'codingkapoor'@'localhost' IDENTIFIED BY 'codingkapoor';
 mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 ```
 
-### Create Database and Tables
+### Create Databases and Tables
 [Employee](https://github.com/codingkapoor/intimations-platform/wiki/Employee#setup-mysql), [Holiday](https://github.com/codingkapoor/intimations-platform/wiki/Holiday#setup-mysql), [Notifier](https://github.com/codingkapoor/intimations-platform/wiki/Notifier#setup-mysql) and [Passwordless](https://github.com/codingkapoor/intimations-platform/wiki/Passwordless#setup-mysql)
 
 ## Dev
