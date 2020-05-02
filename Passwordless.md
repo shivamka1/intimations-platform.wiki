@@ -5,7 +5,7 @@
 4. Besides exposing APIs to create OTP, access and refresh tokens, passwordless service also responds to kafka events from the employee service in order to maintain it's list of employees.
     - ***EmployeeAddedKafkaEvent*** - Adds an employee to it's employee list
     - ***EmployeeUpdatedKafkaEvent*** - Updates email and roles information of an employee
-    - ***EmployeeReleasedKafkaEvent***/***EmployeeDeletedKafkaEvent*** - Delete employee from it's employee list and also deletes any OTP or refresh token pertaining to that employee
+    - ***EmployeeReleasedKafkaEvent***/***EmployeeDeletedKafkaEvent*** - Deletes employee from it's employee list and also deletes any pertaining OTP or refresh token
 
 <br/>
 
