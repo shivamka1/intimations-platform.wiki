@@ -104,12 +104,12 @@ $ curl http://localhost:9008/services
 
 <br/>
 
-## Creating First Admin Employee
+### Create First Admin Employee
 
-### Problem Statement
+#### Problem Statement
 - All the platform APIs are authenticated and authorized. Moreover, adding any employee in the platform would require an already existing employee with an admin role. This brings us to the chicken-egg problem.
 
-### Solution
+#### Solution
 - The solution is a hack that includes following steps:
 	1. Create temporary entries for an admin employee in the `employees` tables in both `intimations_employee_schema` and `intimations_passwordless_schema`
 		```
@@ -141,12 +141,6 @@ $ curl http://localhost:9008/services
 		```
 		
 	3. Use the generated JWT to create a new admin using create employee API
-	4. Verify if the employee is created in the platform
-	5. Delete the temporary admin employee created in step 2
-
-
-<br/>
-
 ### Create Employee
 ```
 curl -X POST \
@@ -174,6 +168,13 @@ curl -X POST \
     }
 }'
 ```
+	4. Verify if the employee is created in the platform
+	5. Delete the temporary admin employee created in step 2
+
+
+<br/>
+
+
 
 ### Verify Kafka
 ```
