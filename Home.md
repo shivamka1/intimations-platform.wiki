@@ -20,6 +20,11 @@ mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 
 <br/>
 
+## Configure Nginx
+[Reverse proxy](https://github.com/codingkapoor/intimations-platform/wiki/Reverse-Proxy#configure)
+
+<br/>
+
 ## Dev
 ### Clone Repo
 ```
