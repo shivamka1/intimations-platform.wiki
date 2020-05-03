@@ -2,12 +2,16 @@
 - **Nginx** is being used as a reverse proxy server for all the platform services.
 - It is also provisioned to serve static contents such as *list of holidays* and *wfh/leave policies*.
 
+<br/>
+
 ## Install
   ```
   $ sudo apt update
   $ sudo apt intall nginx
   $ sudo systemctl status nginx
   ```
+
+<br/>
 
 ## Configure
 - Configure a new site `intimations.glassbeam.com` under `/etc/nginx/sites-available` with the following configurations:
@@ -52,6 +56,8 @@
   ```
 
 **Note:** Please make sure that the files are named as is. 
+
+<br/>
 
 ## Verify
 - Restart nginx with new configurations
