@@ -143,6 +143,7 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
   3. Use the generated JWT to create a new admin using create employee API
 
 	- **Create Employee**
+
 		
 	curl --location --request POST 'http://localhost:9000/api/employees' \
 	--header 'Content-Type: application/json' \
