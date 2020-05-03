@@ -92,10 +92,4 @@ CREATE TABLE `refresh_tokens` (
 <br/>
 
 ## Rest APIs
-### Create OTP
-#### Privilege
-All
-
-#### Request
-
-#### Response
+https://documenter.getpostman.com/view/9327132/SzmZe1KQ?version=latest#6a9a10fe-bd3c-4001-875f-44bf414289a0
