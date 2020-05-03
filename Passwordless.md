@@ -89,3 +89,13 @@ CREATE TABLE `refresh_tokens` (
 );
 ```
 
+<br/>
+
+## Rest APIs
+### Create OTP
+#### Privilege
+All
+
+#### Request
+
+#### Response
