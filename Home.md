@@ -30,11 +30,7 @@ mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 $ git clone git@github.com:codingkapoor/intimations-platform.git
 ```
 
-<br/>
-
 ## Configure All Services
-
-<br/>
 
 ## Start All Services
 ```
@@ -111,9 +107,7 @@ $ curl http://localhost:9008/services
 
 ## Create First Admin Employee
 
-- All the platform APIs are authenticated and authorized. Moreover, adding any employee in the platform would require an already existing employee with an admin role. This brings us to the chicken-egg problem.
-
-- The solution is a hack that includes following steps:
+All the platform APIs are authenticated and authorized. Moreover, adding any employee in the platform would require an already existing employee with an admin role. This brings us to the chicken-egg problem. The solution is a hack that includes following steps:
   1. Create temporary entries for an admin employee in the `employees` tables in both `intimations_employee_schema` and `intimations_passwordless_schema`
 	```
 	$ mysql -u codingkapoor -p
@@ -231,3 +225,5 @@ $ curl http://localhost:9008/services
 	mysql> DELETE FROM employees WHERE ID = 129;
 	Query OK, 1 row affected (0.02 sec)
 	```
+
+
