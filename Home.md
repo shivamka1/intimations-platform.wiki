@@ -121,6 +121,8 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 	mysql> USE intimations_passwordless_schema;
 	mysql> INSERT INTO `employees` (`ID`, `NAME`, `EMAIL`, `ROLES`) VALUES (129, 'Admin Kapoor', 'admin.kapoor@gmail.com', 'Admin');
 
+	<br/>
+
   2. Create a temporary access token to this newly added admin employee using json web keys (jwk) at https://jwt.io/ or using some command line tool with the following info
 
 	// Header
@@ -140,11 +142,11 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 	  "jti": "0b3e6d6d-1a21-486c-aca0-8b4c23d58fad"
 	}
 		
+	<br/>
+
   3. Use the generated JWT to create a new admin using create employee API
 
 	- **Create Employee**
-
-	<br/>
 		
 	curl --location --request POST 'http://localhost:9000/api/employees' \
 	--header 'Content-Type: application/json' \
@@ -211,6 +213,8 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 	| 129 | Admin Kapoor  | admin.kapoor@gmail.com | Admin          |
 	+-----+---------------+------------------------+----------------+
 	2 rows in set (0.00 sec)
+
+	<br/>
 
   4. Delete the temporary admin employee created at step 2
 
