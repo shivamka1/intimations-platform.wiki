@@ -43,6 +43,9 @@ $ cd intimations-platform
 $ sbt
 sbt> runAll
 
+// To start in debug mode
+$ sbt -jvm-debug 5005 runAll
+
 $ curl http://localhost:9008/services
 [
    {
