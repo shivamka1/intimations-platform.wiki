@@ -111,7 +111,7 @@ $ curl http://localhost:9008/services
 
 ## Create First Admin Employee
 
-All platform APIs are authenticated and authorized. Adding any employee in the platform would require an already existing employee with an admin role. This brings us to the chicken-egg problem where we would need an employee to create an employee. The solution to overcome this problem and setup the first admin employee in the system is a hack that includes following steps:
+All platform APIs are authenticated and authorized. Adding any employee in the platform would require an already existing employee with an admin role. This brings us to the chicken-egg problem where we would need an employee to create an employee. The solution to overcome this problem and setup our first admin employee in the system is a hack that includes following steps:
   1. Create temporary entries for a temporary employee with an admin role in the `employees` tables in both `intimations_employee_schema` and `intimations_passwordless_schema` databases, like so:
 
 	$ mysql -u codingkapoor -p
