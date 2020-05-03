@@ -144,6 +144,7 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 
 	- **Create Employee**
 
+	<br/>
 		
 	curl --location --request POST 'http://localhost:9000/api/employees' \
 	--header 'Content-Type: application/json' \
