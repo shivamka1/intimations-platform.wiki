@@ -123,14 +123,14 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 
 <br/>
 
-  2. Create a temporary access token to this newly added admin employee using json web keys (jwk) at https://jwt.io/ or using some command line tool with the following info
+  2. Create a temporary access token to this newly added admin employee using json web keys (jwk) at https://jwt.io/ or using some command line tool with the following info:
 
-	// Header
+#### Header
 	{
 	  "alg": "RS256"
 	}
 
-	// Payload
+#### Payload
 	{
 	  "sub": "129",
 	  "roles": [
@@ -146,7 +146,7 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 
   3. Use the generated JWT to create a new admin using create employee API
 
-	- **Create Employee**
+#### Create Employee
 		
 	curl --location --request POST 'http://localhost:9000/api/employees' \
 	--header 'Content-Type: application/json' \
@@ -177,7 +177,7 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 		"roles": ["Employee","Admin"]
 	}'
 
-	- **Verify Cassandra**
+#### Verify Cassandra
 
 	$ cqlsh localhost 4000
 	cqlsh> USE intimations;
@@ -191,7 +191,7 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 		/sharding/kafkaProducer-employeeCoordinator |            0 |           3 | ee47b700-8c49-11ea-8ac5-e9648a2405e2 |   20200502 | True |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           0x0a0973696e676c65746f6e |                |    null | null |        null |              null |      13 |                                                                    AG |                                                                  null | null | null | 428acb52-5820-49c5-b043-f4abcc80c5ce
 		/sharding/kafkaProducer-employeeCoordinator |            0 |           4 | ee493da0-8c49-11ea-8ac5-e9648a2405e2 |   20200502 | True 
 
-	- **Verify Kafka**
+#### Verify Kafka
 
 	$ kafka-topics.sh --zookeeper localhost:2181 --list
 	__consumer_offsets
@@ -200,7 +200,7 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 	$ kafka-console-consumer.sh --topic employee --bootstrap-server localhost:9092 --from-beginning
 	{"leaves":{"earned":9.5,"currentYearEarned":6.5,"sick":0.5,"extra":0},"contactInfo":{"phone":"+91-9663006554","email":"mail@shivamkapoor.com"},"gender":"M","roles":["Employee","Admin"],"name":"Shivam Kapoor","pfn":"PYKRP00452140000000087","location":{"city":"Bangalore","state":"Karnataka","country":"India"},"designation":"Sr. Big Data Developer","id":128,"type":"EmployeeAddedKafkaEvent","doj":"2017-11-16"}
 
-	- **Verify Mysql**
+#### Verify Mysql
 
 	$ mysql -u codingkapoor -p
 	mysql> USE intimations_employee_schema;
