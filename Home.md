@@ -110,18 +110,15 @@ $ curl http://localhost:9008/services
 All the platform APIs are authenticated and authorized. Moreover, adding any employee in the platform would require an already existing employee with an admin role. This brings us to the chicken-egg problem. The solution is a hack that includes following steps:
   1. Create temporary entries for an admin employee in the `employees` tables in both `intimations_employee_schema` and `intimations_passwordless_schema`
 
-	```
 	$ mysql -u codingkapoor -p
 	mysql> USE intimations_employee_schema;
 	mysql> INSERT INTO `employees` (`ID`, `NAME`, `GENDER`, `DOJ`, `DOR`, `DESIGNATION`, `PFN`, `PHONE`, `EMAIL`, `CITY`, `STATE`, `COUNTRY`, `EARNED_LEAVES`, `CURRENT_YEAR_EARNED_LEAVES`, `SICK_LEAVES`, `EXTRA_LEAVES`, `ROLES`) VALUES (129, 'Admin Kapoor', 'M', '2010-07-19', NULL, 'VP & Operations Director', 'PYKRP00452140000000085', '+91-9987657682', 'admin.kapoor@gmail.com', 'Bangalore', 'Karnataka', 'India', 21, 12, 0, 0, 'Admin');
 
 	mysql> USE intimations_passwordless_schema;
 	mysql> INSERT INTO `employees` (`ID`, `NAME`, `EMAIL`, `ROLES`) VALUES (129, 'Admin Kapoor', 'admin.kapoor@gmail.com', 'Admin');
-	```
 
   2. Create a temporary access token to this newly added admin employee using json web keys (jwk) at https://jwt.io/ or using some command line tool with the following info
 
-	```
 	// Header
 	{
 	  "alg": "RS256"
@@ -138,13 +135,11 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 	  "iat": 1582309515,
 	  "jti": "0b3e6d6d-1a21-486c-aca0-8b4c23d58fad"
 	}
-	```
 		
   3. Use the generated JWT to create a new admin using create employee API
 
 	**Create Employee**
 		
-		```
 		curl --location --request POST 'http://localhost:9000/api/employees' \
 		--header 'Content-Type: application/json' \
 		--header 'Authorization: Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxMjkiLCJyb2xlcyI6WyJBZG1pbiJdLCJ0eXBlIjoiQWNjZXNzIiwiZXhwIjoxNTk2MDY5NTE1LCJpYXQiOjE1ODIzMDk1MTUsImp0aSI6IjBiM2U2ZDZkLTFhMjEtNDg2Yy1hY2EwLThiNGMyM2Q1OGZhZCJ9.Yr9MUXvDvVIYcM3FBlOuYPNOw7geq8AEkQDLamaA2fuoO-5OngQquVWXVgniofsHuoAvEZtQ7IZOhawQyeFayYui_THvMlWN0c8JniPl4EEKtCUmCM2t-h7Qai7Gee2ttjDn44Uyk5Ror1C_GmeCwmgi2MyRUuynlsML6Yelfr3_K2lEHbV_G1ErcUw5CALEIE5PHej8WqRNz0077pXw6NPu9E_8f4_0Rfhdg0245iYas7BmPs1MCcI6jxCe_9Wq2_BZ2uHmSM1JiucqsbxHXxhSewTEpCqZFIQDoKIE6ICLjirbYAYhN-pL47dhiE0HsLtA-fP0GN6_cbIqsuw_A3keuSydOiweiFZ7zo-t4O5KlkdQhsGF4HkPZ1f1YmHtTOjsr0l3I-uL0I_lH7PtZQ--9RNX6BX93SA5LLhztbFKPe0_DS2gYq_RmMGITIxDLPnI3GTVghMpYwzYELGCKiG3MI3riEJkDG1okRm-vFT4JT3NsApK_RAQr0-Iz4Gf_xqFlMgzjGotapuinxYM2sXacIxRsN2e1s9Bm-C4HNA5GG65dhz6Bk2sfSevlWE3A_dvVTCoJfFxkLTVBqWMZC-g3CZ_oEZ1X-o4VXzqd8oC3ZRi8YHQ1_vIbpgYoOw0-wxWCQ64uy25yFpdHQoXzVHR135wVaoMrwJZHiysBRs' \
@@ -173,11 +168,9 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 			},
 			"roles": ["Employee","Admin"]
 		}'
-		```
 
 	**Verify Cassandra**
 
-		```
 		$ cqlsh localhost 4000
 		cqlsh> USE intimations;
 		cqlsh:intimations> select * from messages ;
@@ -189,11 +182,9 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 			/sharding/kafkaProducer-employeeCoordinator |            0 |           2 | 0e6fe6d0-8c48-11ea-8ac5-e9648a2405e2 |   20200502 | True |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           0x0a0973696e676c65746f6e1266616b6b612e7463703a2f2f656d706c6f7965652d696d706c2d6170706c69636174696f6e403132372e302e302e313a33333637352f73797374656d2f7368617264696e672f6b61666b6150726f64756365722d656d706c6f7965652331373134373039313233 |                |    null | null |        null |              null |      13 |                                                                    AF |                                                                  null | null | null | 428acb52-5820-49c5-b043-f4abcc80c5ce
 			/sharding/kafkaProducer-employeeCoordinator |            0 |           3 | ee47b700-8c49-11ea-8ac5-e9648a2405e2 |   20200502 | True |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           0x0a0973696e676c65746f6e |                |    null | null |        null |              null |      13 |                                                                    AG |                                                                  null | null | null | 428acb52-5820-49c5-b043-f4abcc80c5ce
 			/sharding/kafkaProducer-employeeCoordinator |            0 |           4 | ee493da0-8c49-11ea-8ac5-e9648a2405e2 |   20200502 | True 
-		```
 
 	**Verify Kafka**
 
-		```
 		$ kafka-topics.sh --zookeeper localhost:2181 --list
 		__consumer_offsets
 		employee
@@ -214,10 +205,9 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 		| 129 | Admin Kapoor  | admin.kapoor@gmail.com | Admin          |
 		+-----+---------------+------------------------+----------------+
 		2 rows in set (0.00 sec)
-		```
 
   4. Delete the temporary admin employee created at step 2
-	```
+
 	$ mysql -u codingkapoor -p
 	mysql> USE intimations_employee_schema;
 	mysql> DELETE FROM employees WHERE ID = 129;
@@ -226,6 +216,6 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 	mysql> USE intimations_passwordless_schema;
 	mysql> DELETE FROM employees WHERE ID = 129;
 	Query OK, 1 row affected (0.02 sec)
-	```
+
 
 
