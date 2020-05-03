@@ -30,7 +30,11 @@ mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 $ git clone git@github.com:codingkapoor/intimations-platform.git
 ```
 
+<br/>
+
 ## Configure All Services
+
+<br/>
 
 ## Start All Services
 ```
