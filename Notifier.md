@@ -49,7 +49,7 @@ mail {
         port = 587
     }
     email = "intimations@glassbeam.com"
-    password = "Gla55beam@123"
+    password = "password"
     receivers = "shivam.kapoor@glassbeam.com,mailtoshivamk@gmail.com"
 }
 ```
