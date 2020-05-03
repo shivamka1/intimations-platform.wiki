@@ -109,6 +109,7 @@ $ curl http://localhost:9008/services
 
 All the platform APIs are authenticated and authorized. Moreover, adding any employee in the platform would require an already existing employee with an admin role. This brings us to the chicken-egg problem. The solution is a hack that includes following steps:
   1. Create temporary entries for an admin employee in the `employees` tables in both `intimations_employee_schema` and `intimations_passwordless_schema`
+
 	```
 	$ mysql -u codingkapoor -p
 	mysql> USE intimations_employee_schema;
@@ -119,6 +120,7 @@ All the platform APIs are authenticated and authorized. Moreover, adding any emp
 	```
 
   2. Create a temporary access token to this newly added admin employee using json web keys (jwk) at https://jwt.io/ or using some command line tool with the following info
+
 	```
 	// Header
 	{
