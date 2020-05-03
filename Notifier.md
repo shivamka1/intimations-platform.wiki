@@ -72,6 +72,17 @@ pac4j.lagom.jwt.authenticator {
 
 <br/>
 
+## Rest APIs
+https://documenter.getpostman.com/view/9327132/SzmZe1KQ?version=latest#9bef0599-4c16-42a0-b03a-d681ffc7aa27
+
+<br/>
+
+## Known Issue
+
+There is a known issue [#32](https://github.com/codingkapoor/intimations-platform/issues/32). Please refer [the problem](https://stackoverflow.com/a/56509065) and the solution for this [here](https://stackoverflow.com/a/51918364/1879109).
+
+<br/>
+
 ## EmployeeAddedKafkaEvent
 
 ### Verify mysql
@@ -142,9 +153,4 @@ mysql> select * from tokens;
 +-------+-------+---------------+
 |   132 | NULL  | Sneha Ramnath |
 +-------+-------+---------------+
-
 ```
-
-## Known Issue
-
-There is a known issue [#32](https://github.com/codingkapoor/intimations-platform/issues/32). Please refer [the problem](https://stackoverflow.com/a/56509065) and the solution for this [here](https://stackoverflow.com/a/51918364/1879109).
