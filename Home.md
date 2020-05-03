@@ -33,6 +33,7 @@ $ git clone git@github.com:codingkapoor/intimations-platform.git
 <br/>
 
 ## Configure All Services
+[Employee](), [Holiday](https://github.com/codingkapoor/intimations-platform/wiki/Holiday#configurations), [Notifier]() & [Passwordless](https://github.com/codingkapoor/intimations-platform/wiki/Passwordless#configurations)
 
 <br/>
 
