@@ -14,7 +14,7 @@
 <br/>
 
 ## Configure
-- Configure a new site `intimations.glassbeam.com` under `/etc/nginx/sites-available` with the following configurations:
+1. Configure a new site `intimations.glassbeam.com` under `/etc/nginx/sites-available` with the following configurations:
   ```
   server {
       listen 80;
@@ -41,12 +41,12 @@
   }
   ```
 
-- Create a `default` soft link under `/etc/nginx/sites-enabled` like so:
+2. Create a `default` soft link under `/etc/nginx/sites-enabled` like so:
   ```
   $ ln -s /etc/nginx/sites-available/intimations.glassbeam.com default
   ```
 
-- Copy static content to `/var/www/intimations/assets`
+3. Copy static content to `/var/www/intimations/assets`
   ```
   $ pwd
   /var/www/intimations/assets
@@ -60,9 +60,9 @@
 <br/>
 
 ## Verify
-- Restart nginx with new configurations
+1. Restart nginx with new configurations
   ```
   sudo systemctl restart nginx
   ```
 
-- See if the resources are accessible at `http://localhost/assets/holidays.pdf`, etc.
+2. See if the resources are accessible at `http://localhost/assets/holidays.pdf`, etc.
