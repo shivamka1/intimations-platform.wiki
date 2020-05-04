@@ -6,6 +6,7 @@
     - **EmployeeAddedKafkaEvent** - Adds an employee to it's employee list
     - **EmployeeUpdatedKafkaEvent** - Updates email and roles information of an employee
     - **EmployeeReleasedKafkaEvent**/**EmployeeDeletedKafkaEvent** - Deletes an employee from it's employee list and also deletes any pertaining OTP or refresh token so as to invalidate requests from users not registered an employee in the platform anymore
+5. All the APIs are public APIs
 
 <br/>
 
