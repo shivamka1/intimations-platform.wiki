@@ -1,7 +1,7 @@
 ## Scope
-- Exposes APIs for intimations mobile app users to subscribe and unsubscribe for push notifications on their devices
-- Subscription and unsubscription for mail notifications is achieved by maintaining a list of receivers via application level configurations
-- Notifier service responds to kafka events from employee service in order to maintain it's own list of employees and send notifications 
+1. Exposes APIs for intimations mobile app users to subscribe and unsubscribe for push notifications on their devices
+2. Subscription and unsubscription for mail notifications is achieved by maintaining a list of receivers via application level configurations
+3. Notifier service responds to kafka events from employee service in order to maintain it's own list of employees and send notifications 
     - **EmployeeAddedKafkaEvent** - Adds an employee to it's employee list
     - **EmployeeReleasedKafkaEvent** - Deletes employee from the list
     - **EmployeeDeletedKafkaEvent** - Deletes employee from the list
