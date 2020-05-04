@@ -1,12 +1,3 @@
-## Scope
-1. Maintains the list of all the employees and their details.
-2. Maintains earned & sick leaves balance of all employees. 
-3. Automatically credits earned and sick leaves every month for each employee.
-4. Allows and maintains one privileged (maternity, paternity & sabbatical) or non-privileged intimation at a given time for all employee and balances earned and sick leave accordingly.
-5. Takes care of earned leaves carry forward every year end as per company policy.
-
-<br/>
-
 ## Setup Mysql
 ### Create User
 ```
