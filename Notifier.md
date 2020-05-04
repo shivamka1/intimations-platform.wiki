@@ -77,6 +77,6 @@ https://documenter.getpostman.com/view/9327132/SzmZe1KQ?version=latest#9bef0599-
 
 <br/>
 
-## Known Issue
+## Known Issues
 
-There is a known issue [#32](https://github.com/codingkapoor/intimations-platform/issues/32) related to mysql user creation. Please refer [the problem](https://stackoverflow.com/a/56509065) and the solution for this [here](https://stackoverflow.com/a/51918364/1879109).
+- There is a known issue [#32](https://github.com/codingkapoor/intimations-platform/issues/32) related to mysql user creation. Please refer [the problem](https://stackoverflow.com/a/56509065) and the solution for this [here](https://stackoverflow.com/a/51918364/1879109).
