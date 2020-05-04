@@ -1,6 +1,6 @@
 ## Scope
-- Exposes APIs to create, delete and fetch a list of holidays
-- All the APIs are authenticated and authorized
+1. Exposes APIs to create, delete and fetch a list of holidays
+2. All the APIs are authenticated and authorized
 
 ## Setup Mysql
 ### Create Database
