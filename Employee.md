@@ -93,6 +93,8 @@ pac4j.lagom.jwt.authenticator {
 <br/>
 
 ## Rest APIs
+https://documenter.getpostman.com/view/9327132/SzmZe1KQ?version=latest#ed454018-ee31-4a67-8cb8-90de56a9822c
+
 ### Add Employee
 #### Privilege
 Administrator
