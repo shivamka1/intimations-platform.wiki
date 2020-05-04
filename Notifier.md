@@ -1,10 +1,11 @@
 ## Scope
-1. To send push notifications to the devices registered to https://github.com/codingkapoor/intimations as well as mail notifications to users mentioned in intimations-platform/notifier/src/config/mailConfig.js.
-
-## Description
-The notification service listens to the kafka events that are being generated from https://github.com/codingkapoor/intimations-platform. Based on these events, the notification service sends push notification to the registered devices and mail notification.
-
-Follow the steps in README.md of https://github.com/codingkapoor/intimations-platform to create a user in mysql.
+- Exposes APIs for intimations mobile app users to subscribe and unsubscribe for push notifications on their devices
+- Subscription and unsubscription for mail notifications is achieved by maintaining a list of receivers via application level configurations
+- Notifier service responds to kafka events from employee service in order to maintain it's own list of employees and send notifications 
+    - **EmployeeAddedKafkaEvent** - Adds an employee to it's employee list
+    - **EmployeeReleasedKafkaEvent** - Deletes employee from the list
+    - **EmployeeDeletedKafkaEvent** - Deletes employee from the list
+    - **IntimationCreatedKafkaEvent**/**IntimationUpdatedKafkaEvent**/**IntimationCancelledKafkaEvent** - Notifies intimation creation, updation and cancellation to registered employees if subscribed for push notificatons and configured for mail notifications
 
 <br/>
 
