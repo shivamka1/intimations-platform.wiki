@@ -6,6 +6,7 @@
     - **EmployeeReleasedKafkaEvent** - Deletes employee from the list
     - **EmployeeDeletedKafkaEvent** - Deletes employee from the list
     - **IntimationCreatedKafkaEvent**/**IntimationUpdatedKafkaEvent**/**IntimationCancelledKafkaEvent** - Notifies intimation creation, updation and cancellation to registered employees if subscribed for push notificatons and configured for mail notifications
+4. All the APIs are authenticated and authorized
 
 <br/>
 
