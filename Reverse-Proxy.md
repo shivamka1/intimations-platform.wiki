@@ -41,10 +41,14 @@
   }
   ```
 
+<br/>
+
 2. Create a `default` soft link under `/etc/nginx/sites-enabled` like so:
   ```
   $ ln -s /etc/nginx/sites-available/intimations.glassbeam.com default
   ```
+
+<br/>
 
 3. Copy static content to `/var/www/intimations/assets`
   ```
@@ -64,5 +68,7 @@
   ```
   sudo systemctl restart nginx
   ```
+
+<br/>
 
 2. See if the resources are accessible at `http://localhost/assets/holidays.pdf`, etc.
