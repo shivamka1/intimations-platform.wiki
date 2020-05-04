@@ -59,7 +59,7 @@
   holidays.pdf  wfh-policy.pdf  leave-policy.pdf
   ```
 
-**Note:** Please make sure that the files are named as is. 
+  **Note:** Please make sure that the files are named as is. 
 
 <br/>
 
