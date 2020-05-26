@@ -192,7 +192,7 @@ All platform APIs are authenticated and authorized. Adding any employee in the p
 	__consumer_offsets
 	employee
 
-	$ kafka-console-consumer.sh --topic employee --bootstrap-server localhost:9092 --from-beginning
+	$ kafka-console-consumer.sh --topic employee --bootstrap-server localhost:9093 --from-beginning
 	{"leaves":{"earned":9.5,"currentYearEarned":6.5,"sick":0.5,"extra":0},"contactInfo":{"phone":"+91-9663006554","email":"mail@shivamkapoor.com"},"gender":"M","roles":["Employee","Admin"],"name":"Shivam Kapoor","pfn":"PYKRP00452140000000087","location":{"city":"Bangalore","state":"Karnataka","country":"India"},"designation":"Sr. Big Data Developer","id":128,"type":"EmployeeAddedKafkaEvent","doj":"2017-11-16"}
 
 #### Verify Mysql
