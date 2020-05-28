@@ -10,25 +10,6 @@
 
 <br/>
 
-## Setup Mysql
-
-### Create database
-```
-CREATE DATABASE intimations_notifier_schema;
-```
-
-### Create Table
-```
-CREATE TABLE `employees` (
-  `EMP_ID` bigint NOT NULL,
-  `EMP_NAME` text NOT NULL,
-  `EXPO_TOKEN` text,
-  PRIMARY KEY (`EMP_ID`)
-);
-```
-
-<br/>
-
 ## Configurations
 
 ### Databases
