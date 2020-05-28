@@ -1,18 +1,16 @@
-## Setup Mysql
-### Create User
+## Setup Databases
+#### Cassandra 
+Create [Keyspaces/Column Families](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/cass.sql)
+
+#### Mysql
+1. Create User
 ```
 $ mysql -u root -p
 mysql> CREATE USER 'codingkapoor'@'localhost' IDENTIFIED BY 'codingkapoor';
 mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 ```
 
-### Create Databases and Tables
-
-#### Cassandra
-[Keyspaces/Column Families](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/cass.sql)
-
-#### Mysql
-[Employee](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L1), [Holiday](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L76), [Notifier](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L106) and [Passwordless](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L137)
+2. Create Schema/Tables: [Employee](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L1), [Holiday](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L76), [Notifier](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L106) and [Passwordless](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L137)
 
 <br/>
 
