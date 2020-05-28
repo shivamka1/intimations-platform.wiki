@@ -7,7 +7,12 @@ mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 ```
 
 ### Create Databases and Tables
-[Employee](https://github.com/codingkapoor/intimations-platform/wiki/Employee#setup-mysql), [Holiday](https://github.com/codingkapoor/intimations-platform/wiki/Holiday#setup-mysql), [Notifier](https://github.com/codingkapoor/intimations-platform/wiki/Notifier#setup-mysql) and [Passwordless](https://github.com/codingkapoor/intimations-platform/wiki/Passwordless#setup-mysql)
+
+#### Cassandra
+[Keyspaces/Column Families](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/cass.sql)
+
+#### Mysql
+[Employee](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L1), [Holiday](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L76), [Notifier](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L106) and [Passwordless](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L137)
 
 <br/>
 
