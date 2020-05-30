@@ -53,6 +53,8 @@ server {
 }
 ```
 
+**Note**: Notice the ports in the `proxy_pass` settings. These are the ports on which lagom services are always started. You can read how services are assigned consistent ports [here](https://www.lagomframework.com/documentation/1.5.x/scala/ConfiguringServicesInDevelopment.html#How-are-ports-assigned-to-services?).
+
 <br/>
 
 2. Create a `default` soft link under `/etc/nginx/sites-enabled` like so:
