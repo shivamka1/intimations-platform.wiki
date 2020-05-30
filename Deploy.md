@@ -1,5 +1,16 @@
 # Dev Env
-When the project is built and started in the development environment, the lagom framework takes care of starting the service locator, service gateway, cassandra and kafka as embedded services besides starting all other user defined services. This includes automatic creation of cassandra keyspaces and column families and kafka topics.
+When the project is built and started in the development environment, the lagom framework takes care of starting the service locator, service gateway, cassandra and kafka as embedded services besides starting all other user defined services. This includes automcatic creation of keyspaces and column families in cassandra. Kafka topics are created by the broker, as per default configuration, when the producer tries to write a message to a topic. 
+
+## Mysql
+Setting up mysql in dev env is a rather involved process. We need to create a user and schemas manually. The tables are however created by services themselves when found missing.
+1. Create User
+```
+$ mysql -u root -p
+mysql> CREATE USER 'codingkapoor'@'localhost' IDENTIFIED BY 'codingkapoor';
+mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
+```
+
+2. Create Schemas: [Employee](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L1), [Holiday](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L76), [Notifier](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L106) and [Passwordless](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L137)
 
 ## Clone Repo
 ```
