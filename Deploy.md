@@ -102,16 +102,22 @@ Each service requires to be configured before being started. These may involve c
 <br/>
 
 ## Start All Services
-We can now start all the services with a single `runAll` sbt command.
+1. We can now start all the services with a single `runAll` sbt command
 
 ```
 $ cd intimations-platform
 $ sbt
 sbt> runAll
+```
 
+We can also start the services in the debug mode, like so:
+```
 // To start in debug mode
 $ sbt -jvm-debug 5005 runAll
+```
 
+2. Verify if all the services are available & running at the service gateway url
+```
 $ curl http://localhost:9008/services
 [
    {
