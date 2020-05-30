@@ -1,4 +1,4 @@
-## Dev
+# Dev
 ## Setup Databases
 #### Cassandra 
 Create [Keyspaces/Column Families](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/cass.sql)
@@ -227,7 +227,7 @@ All platform APIs are authenticated and authorized. Adding any employee in the p
 	Query OK, 1 row affected (0.02 sec)
 
 
-## Prod
+# Prod
 
 - Setup databases (cass, mysql) and middleware on your host machine
 
