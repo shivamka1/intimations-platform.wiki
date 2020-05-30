@@ -12,11 +12,6 @@ mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 
 2. Create Schemas: [Employee](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L1), [Holiday](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L76), [Notifier](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L106) and [Passwordless](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L137)
 
-## Clone Repo
-```
-$ git clone git@github.com:codingkapoor/intimations-platform.git
-```
-
 <br/>
 
 ## Configure Nginx
@@ -24,6 +19,12 @@ $ git clone git@github.com:codingkapoor/intimations-platform.git
 
 <br/>
 
+## Clone Repo
+```
+$ git clone git@github.com:codingkapoor/intimations-platform.git
+```
+
+<br/>
 
 ## Configure All Services
 [Employee](https://github.com/codingkapoor/intimations-platform/wiki/Employee#configurations), [Holiday](https://github.com/codingkapoor/intimations-platform/wiki/Holiday#configurations), [Notifier](https://github.com/codingkapoor/intimations-platform/wiki/Notifier#configurations) & [Passwordless](https://github.com/codingkapoor/intimations-platform/wiki/Passwordless#configurations)
