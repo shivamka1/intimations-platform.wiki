@@ -221,6 +221,11 @@ advertised.listeners=INTERNAL://localhost:9093,EXTERNAL://10.0.2.2:9092
 inter.broker.listener.name=INTERNAL
 ```
 
+The ip address for the external listerner is the ip address of the host machine identified from inside the cluster.
+```
+minikube ssh "route -n | grep ^0.0.0.0 | awk '{ print \$2 }'"
+```
+
 Following which we can start zookeeper and kafka instances, like so:
 ```
 nohup bin/zookeeper-server-start.sh config/zookeeper.properties &
@@ -228,6 +233,53 @@ nohup bin/kafka-server-start.sh config/server.properties &
 ```
 
 ## Setup Reverse Proxies
+On the prod env that involves setting up minikube cluster on a host machine, we would need to provision two separate reverse proxy instances, one to reverse proxy requests coming into the kubernetes cluster and one to reverse proxy requests coming onto the host interface and port.
+
+Setting up reverse proxy inside the kubernetes cluster is done as part of provisioning [ingress controller](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/ingress-service.yaml) while setting up reverse proxy on the host machine requires manually configuration with the following steps:
+
+1. Configure a new site `intimations.glassbeam.com` under `/etc/nginx/sites-available` with the following configurations:
+```
+server {
+    listen 80;
+  
+    location / {
+        proxy_pass http://192.168.99.103:80;
+    }
+}
+```
+
+The ip address mentioned against the `proxy_pass` setting is the ip address of the minikube cluster on the host machine.
+
+<br/>
+
+2. Create a `default` soft link under `/etc/nginx/sites-enabled` like so:
+```
+$ ln -s /etc/nginx/sites-available/intimations.glassbeam.com default
+```
+
+<br/>
+
+3. Copy static content to `/var/www/intimations/assets`
+```
+$ pwd
+/var/www/intimations/assets
+
+$ ls
+holidays.pdf  wfh-policy.pdf  leave-policy.pdf
+```
+
+<br/>
+
+4. Restart nginx
+```
+sudo systemctl restart nginx
+```
+
+<br/>
+
+5. See if the resources are accessible at `http://localhost/assets/holidays.pdf`, etc.
+
+<br/>
 
 ## Configure Services
 
@@ -314,8 +366,9 @@ $ kubectl delete -f deploy/k8s/holiday-deployment.yaml
 $ kubectl apply -f deploy/k8s/ingress-service.yaml
 ```
 
---
+<br/>
 
+---
 
 <br/>
 
