@@ -210,7 +210,7 @@ mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 2. Create Schema/Tables: [Employee](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L1), [Holiday](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L76), [Notifier](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L106) and [Passwordless](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L137)
 
 ## Setup Middleware
-In the prod env, kafka broker is required to be set up as an unmanaged *(unlike embedded kafka instance in lagom dev env)* external service *(outside kubernetes cluster)*, involving manual configuration. Also, kafka and zookeeper are provisioned as a single node cluster instance. This could easily be changed if required resources are available. The kafka topic however is still expected to be created by the broker when the producer tries to write message to the topic for the first time.
+In the prod env, kafka broker is required to be set up as an unmanaged *(unlike embedded kafka instance in lagom dev env)* external service *(outside kubernetes cluster)*, involving manual configuration. Also, kafka and zookeeper are provisioned as a single node cluster instance. This could easily be changed if required resources are available. The kafka topic however is still expected to be created by the broker when the producer tries to write message to the topic for the first time. This could be configured otherwise, if desired.
 
 Since the services from inside the kubernetes cluster will try to reach out to the kafka instance installed on the host node and we may also need to follow messages written to the kafka topics locally, we would need to provision two separate listeners, *INTERNAL* & *EXTERNAL*, for internal kafka consumer and external kafka producer, respectively.
 
@@ -282,6 +282,10 @@ sudo systemctl restart nginx
 <br/>
 
 ## Configure Services
+Kubernetes cluster could be configured via:
+1. [Common config map](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/common-config-map.yaml) object
+2. Deployment manifests of each invidual service i.e., [Employee](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/employee-deployment.yaml), [Holiday](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/holiday-deployment.yaml), [Notifier](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/notifier-deployment.yaml), [Passwordless](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/passwordless-deployment.yaml), and
+3. Secrets i.e., [Mailer](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/mailer.conf), [Mysql](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/mysql.conf), [Public Authorization Key](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/signature-public-jwks.conf), [Private Authorization Key](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/signature-private-jwks.conf)
 
 ## Create K8S objects
 
