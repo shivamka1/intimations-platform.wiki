@@ -186,7 +186,7 @@ $ curl http://localhost:9008/services
 <br/>
 
 ## Final Step
-Before we can start making [API requests](https://documenter.getpostman.com/view/9327132/SzmZe1KQ?version=latest) to our services, we need to [create the first admin employee](https://github.com/codingkapoor/intimations-platform/wiki/Deploy#create-first-admin-employee) in our system which is a more involved process. This step however is common to both development and production environment.
+Before we can start making [API requests](https://documenter.getpostman.com/view/9327132/SzmZe1KQ?version=latest) to our services, we need to first [create the first admin employee](https://github.com/codingkapoor/intimations-platform/wiki/Deploy#create-first-admin-employee) in our system which is a more involved process. This step however is common to both development and production environment.
 
 <br/>
 
