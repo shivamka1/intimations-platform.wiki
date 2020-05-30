@@ -1,8 +1,6 @@
 # Dev Env
 When the project is built and started in the development environment, the lagom framework takes care of starting service locator, service gateway, cassandra and kafka as embedded services besides starting all other user defined services. This includes automcatic creation of keyspaces and column families in cassandra. Kafka topics are created by the broker, as per default broker configuration, when the producer tries to write a message to a topic for the first time.
 
-<br/>
-
 ## Setup Mysql
 Setting up mysql in dev env is a rather involved process. We need to create a user and schemas manually. The tables are however created by services themselves when found missing.
 1. Create User
@@ -196,8 +194,6 @@ Before we can start making [API requests](https://documenter.getpostman.com/view
 
 # Prod Env
 Deployment in production environment is intended for minikube kubernetes cluster as of now assuming we could be k8s manifest ready by the time we have EKS account available at our disposal.
-
-<br/>
 
 ## Setup Databases
 In the prod env, databases *(mysql & casssandra)* are required to be set up as an unmanaged *(unlike embedded cassandra instance in lagom dev env)* external service *(outside kubernetes cluster)*, involving manual creation of *keyspaces*, *column families*, *schema* and *tables*. Also, cassandra is provisioned as a single node cluster instance. This could easily be changed if the required resources are available.
