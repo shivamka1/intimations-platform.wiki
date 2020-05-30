@@ -1,9 +1,5 @@
 # Dev Env
-
-## Configure Nginx
-[Reverse proxy](https://github.com/codingkapoor/intimations-platform/wiki/Reverse-Proxy#configure)
-
-<br/>
+When the project is built and started in the development environment, the framework takes care of starting service locator, service gateway, cassandra and kafka as embedded services besodes starting all other user defined services. This includes automatic creation of cassandra keyspaces and column families and kafka topics.
 
 ## Clone Repo
 ```
@@ -11,6 +7,12 @@ $ git clone git@github.com:codingkapoor/intimations-platform.git
 ```
 
 <br/>
+
+## Configure Nginx
+[Reverse proxy](https://github.com/codingkapoor/intimations-platform/wiki/Reverse-Proxy#configure)
+
+<br/>
+
 
 ## Configure All Services
 [Employee](https://github.com/codingkapoor/intimations-platform/wiki/Employee#configurations), [Holiday](https://github.com/codingkapoor/intimations-platform/wiki/Holiday#configurations), [Notifier](https://github.com/codingkapoor/intimations-platform/wiki/Notifier#configurations) & [Passwordless](https://github.com/codingkapoor/intimations-platform/wiki/Passwordless#configurations)
