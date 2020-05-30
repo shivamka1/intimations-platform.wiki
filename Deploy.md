@@ -1,7 +1,4 @@
-# Dev
-
-
-<br/>
+# Dev Env
 
 ## Configure Nginx
 [Reverse proxy](https://github.com/codingkapoor/intimations-platform/wiki/Reverse-Proxy#configure)
@@ -94,7 +91,9 @@ $ curl http://localhost:9008/services
 ]
 ```
 
-# Prod
+<br/>
+
+# Prod Env
 
 ## Setup Databases
 #### Cassandra 
