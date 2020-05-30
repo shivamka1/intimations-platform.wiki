@@ -191,8 +191,11 @@ Before we can start making [API requests](https://documenter.getpostman.com/view
 <br/>
 
 # Prod Env
+Deployment in production environment is intended for minikube kubernetes cluster as of now assuming we could be k8s manifest ready by the time we have EKS account available at our disposal.
 
 ## Setup Databases
+In the prod env, databases (mysql & casssandra) are required to be set up as an unmanaged (unlike embedded cassandra instance in lagom dev env) external service (outside kubernetes cluster), involving manual creation of keyspaces, column families, schema and tables.
+
 #### Cassandra 
 Create [Keyspaces/Column Families](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/cass.sql)
 
@@ -205,6 +208,9 @@ mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 ```
 
 2. Create Schema/Tables: [Employee](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L1), [Holiday](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L76), [Notifier](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L106) and [Passwordless](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L137)
+
+## Setup Middleware
+In the prod env, kafka broker is required to be set up as an unmanaged (unlike embedded kafka instance in lagom dev env) external service (outside kubernetes cluster), involving manual configuration. The kafka topic however is still expected to be created by the broker when the producer tries to write message to the topic for the first time
 
 - Setup databases (cass, mysql) and middleware on your host machine
 
