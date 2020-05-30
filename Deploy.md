@@ -233,7 +233,7 @@ nohup bin/kafka-server-start.sh config/server.properties &
 ```
 
 ## Setup Reverse Proxies
-On the prod env that involves setting up minikube cluster on a host machine, we would need to provision two separate reverse proxy instances, one to reverse proxy requests coming into the kubernetes cluster and one to reverse proxy requests coming onto the host interface and port.
+In the prod env that involves setting up minikube cluster on a host machine, we would need to provision two separate reverse proxy instances, one to reverse proxy requests coming into the kubernetes cluster and one to reverse proxy requests coming onto the host interface and port.
 
 Setting up reverse proxy inside the kubernetes cluster is done as part of provisioning [ingress controller](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/ingress-service.yaml) while setting up reverse proxy on the host machine requires manually configuration with the following steps:
 
