@@ -227,6 +227,14 @@ nohup bin/zookeeper-server-start.sh config/zookeeper.properties &
 nohup bin/kafka-server-start.sh config/server.properties &
 ```
 
+## Setup Reverse Proxies
+
+## Configure Services
+
+## Create K8S objects
+
+## Final Step
+
 - Start minikube cluster
 ```
 $ minikube --vm-driver=virtualbox start
