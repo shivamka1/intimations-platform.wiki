@@ -53,7 +53,7 @@ server {
 }
 ```
 
-  **Note**: Notice the ports in the `proxy_pass` settings. These are the ports on which lagom services are always started. You can read how services are assigned consistent ports [here](https://www.lagomframework.com/documentation/1.5.x/scala/ConfiguringServicesInDevelopment.html#How-are-ports-assigned-to-services?).
+&nbsp;&nbsp;**Note**: Notice the ports in the `proxy_pass` settings. These are the ports on which lagom services are always started. You can read how services are assigned consistent ports [here](https://www.lagomframework.com/documentation/1.5.x/scala/ConfiguringServicesInDevelopment.html#How-are-ports-assigned-to-services?).
 
 <br/>
 
@@ -110,7 +110,7 @@ $ sbt
 sbt> runAll
 ```
 
-We can also start the services in the debug mode, like so:
+&nbsp;&nbsp;We can also start the services in the debug mode, like so:
 ```
 // To start in debug mode
 $ sbt -jvm-debug 5005 runAll
