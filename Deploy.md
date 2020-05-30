@@ -12,10 +12,10 @@ mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 
 2. Create Schemas
 ```
-CREATE DATABASE intimations_employee_schema;
-CREATE DATABASE intimations_holiday_schema;
-CREATE DATABASE intimations_notifier_schema;
-CREATE DATABASE intimations_passwordless_schema;
+mysql> CREATE DATABASE intimations_employee_schema;
+mysql> CREATE DATABASE intimations_holiday_schema;
+mysql> CREATE DATABASE intimations_notifier_schema;
+mysql> CREATE DATABASE intimations_passwordless_schema;
 ```
 
 <br/>
