@@ -25,6 +25,53 @@ The purpose of a nginx in our environment is to:
 1. Reverse proxy all the requests from front-end, at a single and unique interface and port, to all the lagom services.
 2. Serve static contents, such as, list of holidays & wfh/leaves policies.
 
+Configuration involves following steps:
+1. Configure a new site `intimations.glassbeam.com` under `/etc/nginx/sites-available` with the following configurations:
+  ```
+  server {
+      listen 80;
+  
+      location ^~ /assets {
+          root  /var/www/intimations;
+      }
+
+      location ^~ /api/employees {
+          proxy_pass http://localhost:53823;
+      }
+
+      location ^~ /api/holidays {
+          proxy_pass http://localhost:53358;
+      }
+
+      location ^~ /api/passwordless {
+	  proxy_pass http://localhost:60926;
+      }
+
+      location ^~ /api/notifier {
+          proxy_pass http://localhost:3000;
+      }
+  }
+  ```
+
+<br/>
+
+2. Create a `default` soft link under `/etc/nginx/sites-enabled` like so:
+  ```
+  $ ln -s /etc/nginx/sites-available/intimations.glassbeam.com default
+  ```
+
+<br/>
+
+3. Copy static content to `/var/www/intimations/assets`
+  ```
+  $ pwd
+  /var/www/intimations/assets
+
+  $ ls
+  holidays.pdf  wfh-policy.pdf  leave-policy.pdf
+  ```
+
+
 <br/>
 
 ## Clone Repo
