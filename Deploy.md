@@ -1,6 +1,8 @@
 # Dev Env
 When the project is built and started in the development environment, the lagom framework takes care of starting service locator, service gateway, cassandra and kafka as embedded services besides starting all other user defined services. This includes automcatic creation of keyspaces and column families in cassandra. Kafka topics are created by the broker, as per default broker configuration, when the producer tries to write a message to a topic for the first time.
 
+<br/>
+
 ## Setup Mysql
 Setting up mysql in dev env is a rather involved process. We need to create a user and schemas manually. The tables are however created by services themselves when found missing.
 1. Create User
@@ -9,6 +11,8 @@ $ mysql -u root -p
 mysql> CREATE USER 'codingkapoor'@'localhost' IDENTIFIED BY 'codingkapoor';
 mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 ```
+
+<br/>
 
 2. Create Schemas
 ```
@@ -193,11 +197,17 @@ Before we can start making [API requests](https://documenter.getpostman.com/view
 # Prod Env
 Deployment in production environment is intended for minikube kubernetes cluster as of now assuming we could be k8s manifest ready by the time we have EKS account available at our disposal.
 
+<br/>
+
 ## Setup Databases
 In the prod env, databases *(mysql & casssandra)* are required to be set up as an unmanaged *(unlike embedded cassandra instance in lagom dev env)* external service *(outside kubernetes cluster)*, involving manual creation of *keyspaces*, *column families*, *schema* and *tables*. Also, cassandra is provisioned as a single node cluster instance. This could easily be changed if the required resources are available.
 
+<br/>
+
 #### Cassandra 
 Create [Keyspaces/Column Families](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/cass.sql)
+
+<br/>
 
 #### Mysql
 1. Create User
@@ -211,6 +221,8 @@ mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 ```
 mysql -u codingkapoor -p < deploy/sqls/mysql.sql
 ```
+
+<br/>
 
 ## Setup Middleware
 In the prod env, kafka broker is required to be set up as an unmanaged *(unlike embedded kafka instance in lagom dev env)* external service *(outside kubernetes cluster)*, involving manual configuration. Also, kafka and zookeeper are provisioned as a single node cluster instance. This could easily be changed if required resources are available. The kafka topic however is still expected to be created by the broker when the producer tries to write message to the topic for the first time. This could be configured otherwise, if desired.
@@ -234,6 +246,8 @@ Following which we can start zookeeper and kafka instances, like so:
 nohup bin/zookeeper-server-start.sh config/zookeeper.properties &
 nohup bin/kafka-server-start.sh config/server.properties &
 ```
+
+<br/>
 
 ## Setup Reverse Proxies
 In the prod env that involves setting up minikube cluster on a host machine, we would need to provision two separate reverse proxy instances, one to reverse proxy requests coming into the kubernetes cluster and one to reverse proxy requests coming onto the host interface and port.
@@ -290,6 +304,8 @@ Our platform services could be configured via following kubernetes manifests:
 2. Deployment manifests of each invidual service i.e., [Employee](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/employee-deployment.yaml), [Holiday](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/holiday-deployment.yaml), [Notifier](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/notifier-deployment.yaml), [Passwordless](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/passwordless-deployment.yaml)
 3. Secrets i.e., [Mailer](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/mailer.conf), [Mysql](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/mysql.conf), [Public Authorization Key](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/signature-public-jwks.conf), [Private Authorization Key](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/signature-private-jwks.conf)
 
+<br/>
+
 ## Create K8S objects
 
 - Start minikube cluster
@@ -297,20 +313,28 @@ Our platform services could be configured via following kubernetes manifests:
 $ minikube --vm-driver=virtualbox start
 ```
 
+<br/>
+
 - Enable ingress on minikube
 ```
 $ minikube addons enable ingress
 ```
+
+<br/>
 
 - Connect docker api to minikube docker instance
 ```
 $ eval $(minikube -p minikube docker-env)
 ```
 
+<br/>
+
 - Publish docker images
 ```
 $ sbt docker:publishLocal -Ddocker.username=codingkapoor -Ddocker.registry=index.docker.io
 ```
+
+<br/>
 
 - Create secrets
 ```
@@ -322,15 +346,21 @@ $ kubectl create secret generic signature-private-secret --from-file=./deploy/se
 $ kubectl create secret generic signature-public-secret --from-file=./deploy/secrets/signature-public-jwks.conf
 ```
 
+<br/>
+
 - Create config map
 ```
 $ kubectl apply -f deploy/k8s/common-config-map.yaml
 ```
 
+<br/>
+
 - Create roles and role bindings
 ```
 $ kubectl apply -f deploy/k8s/rbac.yaml
 ```
+
+<br/>
 
 - Create cassandra endpoints and cluster ip service
 ```
@@ -338,17 +368,23 @@ $ kubectl apply -f deploy/k8s/cassandra-endpoints.yaml
 $ kubectl apply -f deploy/k8s/cassandra-cluster-ip-service.yaml
 ```
 
+<br/>
+
 - Create kafka endpoints and cluster ip service
 ```
 $ kubectl apply -f deploy/k8s/kafka-endpoints.yaml
 $ kubectl apply -f deploy/k8s/kafka-cluster-ip-service.yaml
 ```
 
+<br/>
+
 - Create mysql endpoints and cluster ip service
 ```
 $ kubectl apply -f deploy/k8s/mysql-endpoints.yaml
 $ kubectl apply -f deploy/k8s/mysql-cluster-ip-service.yaml
 ```
+
+<br/>
 
 - Create service deployements and pertaining cluster ip services
 ```
@@ -365,11 +401,14 @@ $ kubectl apply -f deploy/k8s/holiday-deployment.yaml
 $ kubectl apply -f deploy/k8s/holiday-cluster-ip-service.yaml
 ```
 
+<br/>
+
 - Create ingress service
 ```
 $ kubectl apply -f deploy/k8s/ingress-service.yaml
 ```
 
+<br/>
 
 ## Create First Admin Employee
 
