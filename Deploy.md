@@ -210,7 +210,7 @@ mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 2. Create Schema/Tables: [Employee](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L1), [Holiday](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L76), [Notifier](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L106) and [Passwordless](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L137)
 
 ## Setup Middleware
-In the prod env, kafka broker is required to be set up as an unmanaged *(unlike embedded kafka instance in lagom dev env)* external service *(outside kubernetes cluster)*, involving manual configuration. The kafka topic however is still expected to be created by the broker when the producer tries to write message to the topic for the first time. Also, kafka and zookeeper are provisioned as a single node cluster instance. This could easily be changed if required resources are available.
+In the prod env, kafka broker is required to be set up as an unmanaged *(unlike embedded kafka instance in lagom dev env)* external service *(outside kubernetes cluster)*, involving manual configuration. Also, kafka and zookeeper are provisioned as a single node cluster instance. This could easily be changed if required resources are available. The kafka topic however is still expected to be created by the broker when the producer tries to write message to the topic for the first time.
 
 Since the services from inside the kubernetes cluster will try to reach out to the kafka instance installed on the host node and we may also need to follow messages written to the kafka topics locally, we would need to provision two separate listeners, *INTERNAL* & *EXTERNAL*, for internal kafka consumer and external kafka producer, respectively.
 
@@ -221,7 +221,7 @@ advertised.listeners=INTERNAL://localhost:9093,EXTERNAL://10.0.2.2:9092
 inter.broker.listener.name=INTERNAL
 ```
 
-The ip address for the external listerner is the ip address of the host machine identified from inside the cluster.
+The ip address for the external listerner mentioned against the `advertised.listeners` setting is the ip address of the host machine identified from inside the cluster which could be grabbed with the following command:
 ```
 minikube ssh "route -n | grep ^0.0.0.0 | awk '{ print \$2 }'"
 ```
