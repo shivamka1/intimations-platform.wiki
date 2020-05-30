@@ -10,7 +10,13 @@ mysql> CREATE USER 'codingkapoor'@'localhost' IDENTIFIED BY 'codingkapoor';
 mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 ```
 
-2. Create Schemas: [Employee](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L1), [Holiday](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L76), [Notifier](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L106) and [Passwordless](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L137)
+2. Create Schemas
+```
+CREATE DATABASE intimations_employee_schema;
+CREATE DATABASE intimations_holiday_schema;
+CREATE DATABASE intimations_notifier_schema;
+CREATE DATABASE intimations_passwordless_schema;
+```
 
 <br/>
 
