@@ -198,12 +198,8 @@ Deployment in production environment is intended for minikube kubernetes cluster
 ## Setup Databases
 In the prod env, databases *(mysql & casssandra)* are required to be set up as an unmanaged *(unlike embedded cassandra instance in lagom dev env)* external service *(outside kubernetes cluster)*, involving manual creation of *keyspaces*, *column families*, *schema* and *tables*. Also, cassandra is provisioned as a single node cluster instance. This could easily be changed if the required resources are available.
 
-<br/>
-
 #### Cassandra 
 Create [Keyspaces/Column Families](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/cass.sql)
-
-<br/>
 
 #### Mysql
 1. Create User
@@ -304,35 +300,35 @@ Our platform services could be configured via following kubernetes manifests:
 
 ## Create K8S objects
 
-- Start minikube cluster
+1. Start minikube cluster
 ```
 $ minikube --vm-driver=virtualbox start
 ```
 
 <br/>
 
-- Enable ingress on minikube
+2. Enable ingress on minikube
 ```
 $ minikube addons enable ingress
 ```
 
 <br/>
 
-- Connect docker api to minikube docker instance
+3. Connect docker api to minikube docker instance
 ```
 $ eval $(minikube -p minikube docker-env)
 ```
 
 <br/>
 
-- Publish docker images
+4. Publish docker images
 ```
 $ sbt docker:publishLocal -Ddocker.username=codingkapoor -Ddocker.registry=index.docker.io
 ```
 
 <br/>
 
-- Create secrets
+5. Create secrets
 ```
 $ kubectl create secret generic mailer-secret --from-file=./deploy/secrets/mailer.conf
 $ kubectl create secret generic mysql-secret --from-file=./deploy/secrets/mysql.conf
@@ -344,21 +340,21 @@ $ kubectl create secret generic signature-public-secret --from-file=./deploy/sec
 
 <br/>
 
-- Create config map
+6. Create config map
 ```
 $ kubectl apply -f deploy/k8s/common-config-map.yaml
 ```
 
 <br/>
 
-- Create roles and role bindings
+7. Create roles and role bindings
 ```
 $ kubectl apply -f deploy/k8s/rbac.yaml
 ```
 
 <br/>
 
-- Create cassandra endpoints and cluster ip service
+8. Create cassandra endpoints and cluster ip service
 ```
 $ kubectl apply -f deploy/k8s/cassandra-endpoints.yaml
 $ kubectl apply -f deploy/k8s/cassandra-cluster-ip-service.yaml
@@ -366,7 +362,7 @@ $ kubectl apply -f deploy/k8s/cassandra-cluster-ip-service.yaml
 
 <br/>
 
-- Create kafka endpoints and cluster ip service
+9. Create kafka endpoints and cluster ip service
 ```
 $ kubectl apply -f deploy/k8s/kafka-endpoints.yaml
 $ kubectl apply -f deploy/k8s/kafka-cluster-ip-service.yaml
@@ -374,7 +370,7 @@ $ kubectl apply -f deploy/k8s/kafka-cluster-ip-service.yaml
 
 <br/>
 
-- Create mysql endpoints and cluster ip service
+10. Create mysql endpoints and cluster ip service
 ```
 $ kubectl apply -f deploy/k8s/mysql-endpoints.yaml
 $ kubectl apply -f deploy/k8s/mysql-cluster-ip-service.yaml
@@ -382,7 +378,7 @@ $ kubectl apply -f deploy/k8s/mysql-cluster-ip-service.yaml
 
 <br/>
 
-- Create service deployements and pertaining cluster ip services
+11. Create service deployements and pertaining cluster ip services
 ```
 $ kubectl apply -f deploy/k8s/employee-deployment.yaml
 $ kubectl apply -f deploy/k8s/employee-cluster-ip-service.yaml
@@ -399,7 +395,7 @@ $ kubectl apply -f deploy/k8s/holiday-cluster-ip-service.yaml
 
 <br/>
 
-- Create ingress service
+12. Create ingress service
 ```
 $ kubectl apply -f deploy/k8s/ingress-service.yaml
 ```
