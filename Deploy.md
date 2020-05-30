@@ -27,49 +27,49 @@ The purpose of a nginx in our environment is to:
 
 Configuration involves following steps:
 1. Configure a new site `intimations.glassbeam.com` under `/etc/nginx/sites-available` with the following configurations:
-  ```
-  server {
-      listen 80;
+```
+server {
+    listen 80;
   
-      location ^~ /assets {
-          root  /var/www/intimations;
-      }
+    location ^~ /assets {
+        root  /var/www/intimations;
+    }
 
       location ^~ /api/employees {
           proxy_pass http://localhost:53823;
       }
 
-      location ^~ /api/holidays {
-          proxy_pass http://localhost:53358;
-      }
+    location ^~ /api/holidays {
+        proxy_pass http://localhost:53358;
+    }
 
-      location ^~ /api/passwordless {
-	  proxy_pass http://localhost:60926;
-      }
+    location ^~ /api/passwordless {
+	proxy_pass http://localhost:60926;
+    }
 
-      location ^~ /api/notifier {
-          proxy_pass http://localhost:3000;
-      }
-  }
-  ```
+    location ^~ /api/notifier {
+        proxy_pass http://localhost:3000;
+    }
+}
+```
 
 <br/>
 
 2. Create a `default` soft link under `/etc/nginx/sites-enabled` like so:
-  ```
-  $ ln -s /etc/nginx/sites-available/intimations.glassbeam.com default
-  ```
+```
+$ ln -s /etc/nginx/sites-available/intimations.glassbeam.com default
+```
 
 <br/>
 
 3. Copy static content to `/var/www/intimations/assets`
-  ```
-  $ pwd
-  /var/www/intimations/assets
+```
+$ pwd
+/var/www/intimations/assets
 
-  $ ls
-  holidays.pdf  wfh-policy.pdf  leave-policy.pdf
-  ```
+$ ls
+holidays.pdf  wfh-policy.pdf  leave-policy.pdf
+```
 
 <br/>
 
@@ -77,6 +77,8 @@ Configuration involves following steps:
 ```
 sudo systemctl restart nginx
 ```
+
+<br/>
 
 5. See if the resources are accessible at `http://localhost/assets/holidays.pdf`, etc.
 
