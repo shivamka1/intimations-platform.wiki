@@ -87,6 +87,7 @@ sudo systemctl restart nginx
 <br/>
 
 ## Clone Repo
+We are good to clone the repo now.
 ```
 $ git clone git@github.com:codingkapoor/intimations-platform.git
 ```
@@ -94,6 +95,7 @@ $ git clone git@github.com:codingkapoor/intimations-platform.git
 <br/>
 
 ## Configure All Services
+Each service requires to be configured before being started. These may involve configuring databases, authorization keys, mailer, etc.
 [Employee](https://github.com/codingkapoor/intimations-platform/wiki/Employee#configurations), [Holiday](https://github.com/codingkapoor/intimations-platform/wiki/Holiday#configurations), [Notifier](https://github.com/codingkapoor/intimations-platform/wiki/Notifier#configurations) & [Passwordless](https://github.com/codingkapoor/intimations-platform/wiki/Passwordless#configurations)
 
 <br/>
