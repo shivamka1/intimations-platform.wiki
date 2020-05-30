@@ -1,5 +1,5 @@
 # Dev Env
-When the project is built and started in the development environment, the framework takes care of starting service locator, service gateway, cassandra and kafka as embedded services besodes starting all other user defined services. This includes automatic creation of cassandra keyspaces and column families and kafka topics.
+When the project is built and started in the development environment, the lagom framework takes care of starting the service locator, service gateway, cassandra and kafka as embedded services besides starting all other user defined services. This includes automatic creation of cassandra keyspaces and column families and kafka topics.
 
 ## Clone Repo
 ```
