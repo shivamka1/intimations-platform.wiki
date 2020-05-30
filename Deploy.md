@@ -208,6 +208,9 @@ mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
 ```
 
 2. Create Schema/Tables: [Employee](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L1), [Holiday](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L76), [Notifier](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L106) and [Passwordless](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L137)
+```
+mysql -u codingkapoor -p < deploy/sqls/mysql.sql
+```
 
 ## Setup Middleware
 In the prod env, kafka broker is required to be set up as an unmanaged *(unlike embedded kafka instance in lagom dev env)* external service *(outside kubernetes cluster)*, involving manual configuration. Also, kafka and zookeeper are provisioned as a single node cluster instance. This could easily be changed if required resources are available. The kafka topic however is still expected to be created by the broker when the producer tries to write message to the topic for the first time. This could be configured otherwise, if desired.
@@ -289,8 +292,6 @@ Our platform services could be configured via following kubernetes manifests:
 
 ## Create K8S objects
 
-## Final Step
-
 - Start minikube cluster
 ```
 $ minikube --vm-driver=virtualbox start
@@ -313,12 +314,17 @@ $ sbt docker:publishLocal -Ddocker.username=codingkapoor -Ddocker.registry=index
 
 - Create secrets
 ```
-$ kubectl -n intimations create secret generic intimations-mysql-secret --from-literal=username=codingkapoor --from-literal=password=codingkapoor
-$ kubectl -n intimations create secret generic intimations-application-secret --from-literal=secret="$(openssl rand -base64 48)"
+$ kubectl create secret generic mailer-secret --from-file=./deploy/secrets/mailer.conf
+$ kubectl create secret generic mysql-secret --from-file=./deploy/secrets/mysql.conf
 
-// to delete
-$ kubectl delete secret intimations-mysql-secret
-$ kubectl delete secret intimations-application-secret
+// Create authorization keys @https://mkjwk.org/
+$ kubectl create secret generic signature-private-secret --from-file=./deploy/secrets/signature-private-jwks.conf
+$ kubectl create secret generic signature-public-secret --from-file=./deploy/secrets/signature-public-jwks.conf
+```
+
+- Create config map
+```
+$ kubectl apply -f deploy/k8s/common-config-map.yaml
 ```
 
 - Create roles and role bindings
@@ -357,12 +363,6 @@ $ kubectl apply -f deploy/k8s/notifier-cluster-ip-service.yaml
 
 $ kubectl apply -f deploy/k8s/holiday-deployment.yaml
 $ kubectl apply -f deploy/k8s/holiday-cluster-ip-service.yaml
-
-// to delete
-$ kubectl delete -f deploy/k8s/employee-deployment.yaml
-$ kubectl delete -f deploy/k8s/passwordless-deployment.yaml
-$ kubectl delete -f deploy/k8s/notifier-deployment.yaml
-$ kubectl delete -f deploy/k8s/holiday-deployment.yaml
 ```
 
 - Create ingress service
@@ -370,11 +370,6 @@ $ kubectl delete -f deploy/k8s/holiday-deployment.yaml
 $ kubectl apply -f deploy/k8s/ingress-service.yaml
 ```
 
-<br/>
-
----
-
-<br/>
 
 ## Create First Admin Employee
 
