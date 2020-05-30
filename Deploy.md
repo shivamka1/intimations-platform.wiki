@@ -314,7 +314,7 @@ $ minikube addons enable ingress
 
 <br/>
 
-3. Connect docker api to minikube docker instance
+3. Connect docker api to minikube docker instance. This will allow the publish docker images to appear inside the kubernetes cluster. Also, all other the docker commands will apply to the kubernetes cluster.
 ```
 $ eval $(minikube -p minikube docker-env)
 ```
@@ -423,6 +423,8 @@ All platform APIs are authenticated and authorized. Adding any employee in the p
 	  "alg": "RS256"
 	}
 
+<br/>
+
 #### Payload
 	{
 	  "sub": "129",
@@ -470,6 +472,8 @@ All platform APIs are authenticated and authorized. Adding any employee in the p
 		"roles": ["Employee","Admin"]
 	}'
 
+<br/>
+
 #### Verify Cassandra
 
 	$ cqlsh localhost 4000
@@ -484,6 +488,8 @@ All platform APIs are authenticated and authorized. Adding any employee in the p
 		/sharding/kafkaProducer-employeeCoordinator |            0 |           3 | ee47b700-8c49-11ea-8ac5-e9648a2405e2 |   20200502 | True |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           0x0a0973696e676c65746f6e |                |    null | null |        null |              null |      13 |                                                                    AG |                                                                  null | null | null | 428acb52-5820-49c5-b043-f4abcc80c5ce
 		/sharding/kafkaProducer-employeeCoordinator |            0 |           4 | ee493da0-8c49-11ea-8ac5-e9648a2405e2 |   20200502 | True 
 
+<br/>
+
 #### Verify Kafka
 
 	$ kafka-topics.sh --zookeeper localhost:2181 --list
@@ -492,6 +498,8 @@ All platform APIs are authenticated and authorized. Adding any employee in the p
 
 	$ kafka-console-consumer.sh --topic employee --bootstrap-server localhost:9093 --from-beginning
 	{"leaves":{"earned":9.5,"currentYearEarned":6.5,"sick":0.5,"extra":0},"contactInfo":{"phone":"+91-9663006554","email":"mail@shivamkapoor.com"},"gender":"M","roles":["Employee","Admin"],"name":"Shivam Kapoor","pfn":"PYKRP00452140000000087","location":{"city":"Bangalore","state":"Karnataka","country":"India"},"designation":"Sr. Big Data Developer","id":128,"type":"EmployeeAddedKafkaEvent","doj":"2017-11-16"}
+
+<br/>
 
 #### Verify Mysql
 
