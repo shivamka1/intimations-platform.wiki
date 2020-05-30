@@ -1,3 +1,5 @@
+# Quick Links
+
 | Services                                                                                  |
 | ------------------------------------------------------------------------------------------|
 | [Employee](https://github.com/codingkapoor/intimations-platform/wiki/Employee)            |
