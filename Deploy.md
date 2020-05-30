@@ -71,6 +71,14 @@ Configuration involves following steps:
   holidays.pdf  wfh-policy.pdf  leave-policy.pdf
   ```
 
+<br/>
+
+4. Restart nginx
+```
+sudo systemctl restart nginx
+```
+
+5. See if the resources are accessible at `http://localhost/assets/holidays.pdf`, etc.
 
 <br/>
 
