@@ -21,7 +21,7 @@ mysql> CREATE DATABASE intimations_passwordless_schema;
 <br/>
 
 ## Configure Nginx
-The purpose of a nginx in our environment is to reverse proxy all the requests from front-end at a single and unique interface and port to all the lagom services. This however requires additional configurations in nginx which could be found [here](https://github.com/codingkapoor/intimations-platform/wiki/Reverse-Proxy#configure).
+The purpose of a nginx in our environment is to reverse proxy all the requests from front-end, at a single and unique interface and port, to all the lagom services. This however requires additional configurations in nginx which could be found [here](https://github.com/codingkapoor/intimations-platform/wiki/Reverse-Proxy#configure).
 
 <br/>
 
