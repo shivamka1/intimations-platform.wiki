@@ -293,7 +293,7 @@ sudo systemctl restart nginx
 ## Configure Services
 Our platform services could be configured via following kubernetes manifests:
 1. [Common config map](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/common-config-map.yaml)
-2. Deployment manifests of each invidual service i.e., [Employee](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/employee-deployment.yaml), [Holiday](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/holiday-deployment.yaml), [Notifier](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/notifier-deployment.yaml), [Passwordless](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/passwordless-deployment.yaml)
+2. Deployment [k8s manifests](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s)
 3. Secrets i.e., [Mailer](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/mailer.conf), [Mysql](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/mysql.conf), [Public Authorization Key](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/signature-public-jwks.conf), [Private Authorization Key](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/signature-private-jwks.conf)
 
 <br/>
@@ -330,6 +330,8 @@ $ sbt docker:publishLocal -Ddocker.username=codingkapoor -Ddocker.registry=index
 
 5. Create secrets
 ```
+$ kubectl create secret generic application-secret --from-literal=secret="$(openssl rand -base64 48)"
+
 $ kubectl create secret generic mailer-secret --from-file=./deploy/secrets/mailer.conf
 $ kubectl create secret generic mysql-secret --from-file=./deploy/secrets/mysql.conf
 
