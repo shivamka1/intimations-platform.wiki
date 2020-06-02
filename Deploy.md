@@ -292,9 +292,8 @@ sudo systemctl restart nginx
 
 ## Configure Services
 Our platform services could be configured via following kubernetes manifests:
-1. [Common config map](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/common-config-map.yaml)
-2. Deployment [k8s manifests](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s)
-3. Secrets i.e., [Mailer](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/mailer.conf), [Mysql](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/mysql.conf), [Public Authorization Key](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/signature-public-jwks.conf), [Private Authorization Key](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/signature-private-jwks.conf)
+1. Deployment [k8s manifests](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s)
+2. Secrets i.e., [Mailer](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/mailer.conf), [Mysql](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/mysql.conf), [Public Authorization Key](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/signature-public-jwks.conf), [Private Authorization Key](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/signature-private-jwks.conf)
 
 <br/>
 
