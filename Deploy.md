@@ -50,7 +50,7 @@ server {
     }
 
     location ^~ /api/notifier {
-        proxy_pass http://localhost:3000;
+        proxy_pass http://localhost:49785;
     }
 }
 ```
