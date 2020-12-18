@@ -5,9 +5,40 @@ When the project is built and started in the development environment, the lagom 
 Setting up mysql in dev env is a rather involved process. We need to create a user and schemas manually. The tables are however created by services themselves when found missing.
 1. Create User
 ```
-$ mysql -u root -p
+$ sudo mysql -u root -p
 mysql> CREATE USER 'iamsmkr'@'localhost' IDENTIFIED BY 'iamsmkr';
 mysql> GRANT ALL PRIVILEGES ON * . * TO 'iamsmkr'@'localhost';
+```
+
+You may need to check/update the password validation policies in mysql
+```
+mysql> CREATE USER 'iamsmkr'@'localhost' IDENTIFIED BY 'iamsmkr';
+ERROR 1819 (HY000): Your password does not satisfy the current policy requirements
+
+mysql> SHOW VARIABLES LIKE 'validate_password%';
++--------------------------------------+--------+
+| Variable_name                        | Value  |
++--------------------------------------+--------+
+| validate_password.check_user_name    | ON     |
+| validate_password.dictionary_file    |        |
+| validate_password.length             | 8      |
+| validate_password.mixed_case_count   | 1      |
+| validate_password.number_count       | 1      |
+| validate_password.policy             | MEDIUM |
+| validate_password.special_char_count | 1      |
++--------------------------------------+--------+
+
+mysql> SET GLOBAL validate_password.policy=LOW;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SET GLOBAL validate_password.length=7;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> CREATE USER 'iamsmkr'@'localhost' IDENTIFIED BY 'iamsmkr';
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> GRANT ALL PRIVILEGES ON * . * TO 'iamsmkr'@'localhost';
+Query OK, 0 rows affected (0.01 sec)
 ```
 
 <br/>
