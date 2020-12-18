@@ -6,8 +6,8 @@ Setting up mysql in dev env is a rather involved process. We need to create a us
 1. Create User
 ```
 $ mysql -u root -p
-mysql> CREATE USER 'codingkapoor'@'localhost' IDENTIFIED BY 'codingkapoor';
-mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
+mysql> CREATE USER 'iamsmkr'@'localhost' IDENTIFIED BY 'iamsmkr';
+mysql> GRANT ALL PRIVILEGES ON * . * TO 'iamsmkr'@'localhost';
 ```
 
 <br/>
@@ -91,7 +91,7 @@ sudo systemctl restart nginx
 ## Clone Repo
 We are good to clone the repo now.
 ```
-$ git clone git@github.com:codingkapoor/intimations-platform.git
+$ git clone git@github.com:iamsmkr/intimations-platform.git
 ```
 
 <br/>
@@ -99,7 +99,7 @@ $ git clone git@github.com:codingkapoor/intimations-platform.git
 ## Configure All Services
 Each service requires to be configured before being started. These may involve configuring databases, authorization keys, mailer, etc.
 
-[Employee](https://github.com/codingkapoor/intimations-platform/wiki/Employee#configurations), [Holiday](https://github.com/codingkapoor/intimations-platform/wiki/Holiday#configurations), [Notifier](https://github.com/codingkapoor/intimations-platform/wiki/Notifier#configurations) & [Passwordless](https://github.com/codingkapoor/intimations-platform/wiki/Passwordless#configurations)
+[Employee](https://github.com/iamsmkr/intimations-platform/wiki/Employee#configurations), [Holiday](https://github.com/iamsmkr/intimations-platform/wiki/Holiday#configurations), [Notifier](https://github.com/iamsmkr/intimations-platform/wiki/Notifier#configurations) & [Passwordless](https://github.com/iamsmkr/intimations-platform/wiki/Passwordless#configurations)
 
 <br/>
 
@@ -188,7 +188,7 @@ $ curl http://localhost:9008/services
 <br/>
 
 ## Final Step
-Before we can start making [API requests](https://documenter.getpostman.com/view/9327132/SzmZe1KQ?version=latest) to our services, we need to first [create the first admin employee](https://github.com/codingkapoor/intimations-platform/wiki/Deploy#create-first-admin-employee) in our system which is a more involved process. This step however is common to both development and production environment.
+Before we can start making [API requests](https://documenter.getpostman.com/view/9327132/SzmZe1KQ?version=latest) to our services, we need to first [create the first admin employee](https://github.com/iamsmkr/intimations-platform/wiki/Deploy#create-first-admin-employee) in our system which is a more involved process. This step however is common to both development and production environment.
 
 <br/>
 
@@ -199,19 +199,19 @@ Deployment in production environment is intended for minikube kubernetes cluster
 In the prod env, databases *(mysql & casssandra)* are required to be set up as an unmanaged *(unlike embedded cassandra instance in lagom dev env)* external service *(outside kubernetes cluster)*, involving manual creation of *keyspaces*, *column families*, *schema* and *tables*. Also, cassandra is provisioned as a single node cluster instance. This could easily be changed if the required resources are available.
 
 #### Cassandra 
-Create [Keyspaces/Column Families](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/cass.sql)
+Create [Keyspaces/Column Families](https://github.com/iamsmkr/intimations-platform/blob/master/deploy/sqls/cass.sql)
 
 #### Mysql
 1. Create User
 ```
 $ mysql -u root -p
-mysql> CREATE USER 'codingkapoor'@'localhost' IDENTIFIED BY 'codingkapoor';
-mysql> GRANT ALL PRIVILEGES ON * . * TO 'codingkapoor'@'localhost';
+mysql> CREATE USER 'iamsmkr'@'localhost' IDENTIFIED BY 'iamsmkr';
+mysql> GRANT ALL PRIVILEGES ON * . * TO 'iamsmkr'@'localhost';
 ```
 
-2. Create Schema/Tables: [Employee](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L1), [Holiday](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L76), [Notifier](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L106) and [Passwordless](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/sqls/mysql.sql#L137)
+2. Create Schema/Tables: [Employee](https://github.com/iamsmkr/intimations-platform/blob/master/deploy/sqls/mysql.sql#L1), [Holiday](https://github.com/iamsmkr/intimations-platform/blob/master/deploy/sqls/mysql.sql#L76), [Notifier](https://github.com/iamsmkr/intimations-platform/blob/master/deploy/sqls/mysql.sql#L106) and [Passwordless](https://github.com/iamsmkr/intimations-platform/blob/master/deploy/sqls/mysql.sql#L137)
 ```
-mysql -u codingkapoor -p < deploy/sqls/mysql.sql
+mysql -u iamsmkr -p < deploy/sqls/mysql.sql
 ```
 
 <br/>
@@ -244,7 +244,7 @@ nohup bin/kafka-server-start.sh config/server.properties &
 ## Setup Reverse Proxies
 In the prod env that involves setting up minikube cluster on a host machine, we would need to provision two separate reverse proxy instances, one to reverse proxy requests coming into the kubernetes cluster and one to reverse proxy requests coming onto the host interface and port.
 
-Setting up reverse proxy inside the kubernetes cluster is done as part of provisioning [ingress controller](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s/ingress-service.yaml) while setting up reverse proxy on the host machine requires manually configuration with the following steps:
+Setting up reverse proxy inside the kubernetes cluster is done as part of provisioning [ingress controller](https://github.com/iamsmkr/intimations-platform/blob/master/deploy/k8s/ingress-service.yaml) while setting up reverse proxy on the host machine requires manually configuration with the following steps:
 
 1. Configure a new site `intimations.glassbeam.com` under `/etc/nginx/sites-available` with the following configurations:
 ```
@@ -292,8 +292,8 @@ sudo systemctl restart nginx
 
 ## Configure Services
 Our platform services could be configured via following kubernetes manifests:
-1. Deployment [k8s manifests](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/k8s)
-2. Secrets i.e., [Mailer](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/mailer.conf), [Mysql](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/mysql.conf), [Public Authorization Key](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/signature-public-jwks.conf), [Private Authorization Key](https://github.com/codingkapoor/intimations-platform/blob/master/deploy/secrets/signature-private-jwks.conf)
+1. Deployment [k8s manifests](https://github.com/iamsmkr/intimations-platform/blob/master/deploy/k8s)
+2. Secrets i.e., [Mailer](https://github.com/iamsmkr/intimations-platform/blob/master/deploy/secrets/mailer.conf), [Mysql](https://github.com/iamsmkr/intimations-platform/blob/master/deploy/secrets/mysql.conf), [Public Authorization Key](https://github.com/iamsmkr/intimations-platform/blob/master/deploy/secrets/signature-public-jwks.conf), [Private Authorization Key](https://github.com/iamsmkr/intimations-platform/blob/master/deploy/secrets/signature-private-jwks.conf)
 
 <br/>
 
@@ -408,7 +408,7 @@ $ kubectl apply -f deploy/k8s/ingress-service.yaml
 All platform APIs are authenticated and authorized. Adding any employee in the platform would require an already existing employee with an admin role. This brings us to the chicken-egg problem where we would need an employee to create an employee. The solution to overcome this problem and setup our first admin employee in the system is a hack that includes following steps:
   1. Create temporary entries for a temporary employee with an admin role in the `employees` tables in both `intimations_employee_schema` and `intimations_passwordless_schema` databases, like so:
 
-	$ mysql -u codingkapoor -p
+	$ mysql -u iamsmkr -p
 	mysql> USE intimations_employee_schema;
 	mysql> INSERT INTO `employees` (`ID`, `NAME`, `GENDER`, `DOJ`, `DOR`, `DESIGNATION`, `PFN`, `PHONE`, `EMAIL`, `CITY`, `STATE`, `COUNTRY`, `EARNED_LEAVES`, `CURRENT_YEAR_EARNED_LEAVES`, `SICK_LEAVES`, `EXTRA_LEAVES`, `ROLES`) VALUES (129, 'Admin Kapoor', 'M', '2010-07-19', NULL, 'VP & Operations Director', 'PYKRP00452140000000085', '+91-9987657682', 'admin.kapoor@gmail.com', 'Bangalore', 'Karnataka', 'India', 21, 12, 0, 0, 'Admin');
 
@@ -483,7 +483,7 @@ All platform APIs are authenticated and authorized. Adding any employee in the p
 
 	 persistence_id                                 | partition_nr | sequence_nr | timestamp                            | timebucket | used | event                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | event_manifest | message | meta | meta_ser_id | meta_ser_manifest | ser_id  | ser_manifest                                                          | tag1                                                                  | tag2 | tag3 | writer_uuid
 	------------------------------------------------+--------------+-------------+--------------------------------------+------------+------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------+---------+------+-------------+-------------------+---------+-----------------------------------------------------------------------+-----------------------------------------------------------------------+------+------+--------------------------------------
-					  EmployeePersistenceEntity|128 |            0 |           1 | d3bbfec0-8c65-11ea-8ac5-e9648a2405e2 |   20200502 | True | 0x7b226964223a3132382c226e616d65223a2253686976616d204b61706f6f72222c2267656e646572223a224d222c22646f6a223a22323031372d31312d3136222c2264657369676e6174696f6e223a2253722e20426967204461746120446576656c6f706572222c2270666e223a2250594b52503030343532313430303030303030303837222c22636f6e74616374496e666f223a7b2270686f6e65223a222b39312d39363633303036353534222c22656d61696c223a226d61696c4073686976616d6b61706f6f722e636f6d227d2c226c6f636174696f6e223a7b2263697479223a2242616e67616c6f7265222c227374617465223a224b61726e6174616b61222c22636f756e747279223a22496e646961227d2c226c6561766573223a7b226561726e6564223a392e352c2263757272656e74596561724561726e6564223a362e352c227369636b223a302e352c226578747261223a307d2c22726f6c6573223a5b22456d706c6f796565222c2241646d696e225d7d |                |    null | null |        null |              null | 1000004 | com.codingkapoor.employee.impl.persistence.write.models.EmployeeAdded | com.codingkapoor.employee.impl.persistence.write.models.EmployeeEvent | null | null | 7978b6cf-f8e7-46e9-8995-2ea233a249bc
+					  EmployeePersistenceEntity|128 |            0 |           1 | d3bbfec0-8c65-11ea-8ac5-e9648a2405e2 |   20200502 | True | 0x7b226964223a3132382c226e616d65223a2253686976616d204b61706f6f72222c2267656e646572223a224d222c22646f6a223a22323031372d31312d3136222c2264657369676e6174696f6e223a2253722e20426967204461746120446576656c6f706572222c2270666e223a2250594b52503030343532313430303030303030303837222c22636f6e74616374496e666f223a7b2270686f6e65223a222b39312d39363633303036353534222c22656d61696c223a226d61696c4073686976616d6b61706f6f722e636f6d227d2c226c6f636174696f6e223a7b2263697479223a2242616e67616c6f7265222c227374617465223a224b61726e6174616b61222c22636f756e747279223a22496e646961227d2c226c6561766573223a7b226561726e6564223a392e352c2263757272656e74596561724561726e6564223a362e352c227369636b223a302e352c226578747261223a307d2c22726f6c6573223a5b22456d706c6f796565222c2241646d696e225d7d |                |    null | null |        null |              null | 1000004 | com.iamsmkr.employee.impl.persistence.write.models.EmployeeAdded | com.iamsmkr.employee.impl.persistence.write.models.EmployeeEvent | null | null | 7978b6cf-f8e7-46e9-8995-2ea233a249bc
 		/sharding/kafkaProducer-employeeCoordinator |            0 |           1 | 0e693010-8c48-11ea-8ac5-e9648a2405e2 |   20200502 | True |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 0x0a66616b6b612e7463703a2f2f656d706c6f7965652d696d706c2d6170706c69636174696f6e403132372e302e302e313a33333637352f73797374656d2f7368617264696e672f6b61666b6150726f64756365722d656d706c6f7965652331373134373039313233 |                |    null | null |        null |              null |      13 |                                                                    AB |                                                                  null | null | null | 428acb52-5820-49c5-b043-f4abcc80c5ce
 		/sharding/kafkaProducer-employeeCoordinator |            0 |           2 | 0e6fe6d0-8c48-11ea-8ac5-e9648a2405e2 |   20200502 | True |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           0x0a0973696e676c65746f6e1266616b6b612e7463703a2f2f656d706c6f7965652d696d706c2d6170706c69636174696f6e403132372e302e302e313a33333637352f73797374656d2f7368617264696e672f6b61666b6150726f64756365722d656d706c6f7965652331373134373039313233 |                |    null | null |        null |              null |      13 |                                                                    AF |                                                                  null | null | null | 428acb52-5820-49c5-b043-f4abcc80c5ce
 		/sharding/kafkaProducer-employeeCoordinator |            0 |           3 | ee47b700-8c49-11ea-8ac5-e9648a2405e2 |   20200502 | True |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           0x0a0973696e676c65746f6e |                |    null | null |        null |              null |      13 |                                                                    AG |                                                                  null | null | null | 428acb52-5820-49c5-b043-f4abcc80c5ce
@@ -504,7 +504,7 @@ All platform APIs are authenticated and authorized. Adding any employee in the p
 
 #### Verify Mysql
 
-	$ mysql -u codingkapoor -p
+	$ mysql -u iamsmkr -p
 	mysql> USE intimations_employee_schema;
 	mysql> SELECT * FROM employee;
 
@@ -520,7 +520,7 @@ All platform APIs are authenticated and authorized. Adding any employee in the p
 
   4. Delete the temporary admin employee created at step 2
 
-	$ mysql -u codingkapoor -p
+	$ mysql -u iamsmkr -p
 	mysql> USE intimations_employee_schema;
 	mysql> DELETE FROM employees WHERE ID = 129;
 	Query OK, 1 row affected (0.02 sec)
